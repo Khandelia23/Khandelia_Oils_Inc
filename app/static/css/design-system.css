@@ -1,0 +1,119 @@
+/* ==========================================================================
+   KHANDELIA OILS INC. — DESIGN SYSTEM
+   Brand Colors, Typography Tokens, Spacing Scale, Elevation & Accessibility
+   ========================================================================== */
+
+:root {
+  /* Brand Primary Palette (Reference: PDF Specs & Approved Brand Identity) */
+  --color-forest: #174D35;          /* Primary Forest Green */
+  --color-forest-dark: #0f3524;     /* Deep Forest */
+  --color-forest-darker: #0a2418;   /* Night Forest */
+  --color-forest-light: #236949;    /* Light Forest */
+  --color-forest-surface: #edf4f0;  /* Subtle forest tint */
+
+  --color-gold: #E9B832;            /* Canola Gold */
+  --color-gold-hover: #d8a520;      /* Darker Canola Gold for interaction */
+  --color-gold-light: #f5cf68;      /* Soft Sunlit Gold */
+  --color-gold-pale: #fbf5e4;       /* Pale Gold Background */
+  --color-gold-dark: #a87e14;       /* Text-legible Gold */
+
+  --color-warm-white: #F5F2E8;      /* Warm White / Natural Linen */
+  --color-pure-white: #FFFFFF;      /* Clean White */
+  --color-cream-sand: #ece8dc;      /* Slightly deeper warm background */
+  --color-off-white: #faf9f5;       /* Editorial off-white */
+
+  /* Neutrals & Text */
+  --color-charcoal-900: #17231C;    /* Near Black / Deep Pine Charcoal */
+  --color-charcoal-800: #26352c;    /* Rich Charcoal */
+  --color-charcoal-700: #3d4d44;    /* Slate Charcoal */
+  --color-charcoal-600: #55665d;    /* Muted Slate Body */
+  --color-charcoal-400: #88968f;    /* Light Muted */
+  --color-border: #ded9cb;          /* Warm hairline border */
+  --color-border-subtle: #eae5d7;   /* Subtle divider */
+  --color-border-dark: rgba(23, 77, 53, 0.18);
+
+  /* Status Tokens */
+  --status-in-progress: #b8860b;     /* Deep ochre */
+  --status-in-progress-bg: #fff9e6;
+  --status-underway: #2b7a4b;        /* Active Green */
+  --status-underway-bg: #eaf6ee;
+  --status-planned: #486581;         /* Corporate Slate Blue */
+  --status-planned-bg: #f0f4f8;
+  --status-future: #627d98;          /* Neutral Grey */
+  --status-future-bg: #f5f7fa;
+
+  /* Typography Families */
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, Monaco, monospace;
+
+  /* Typography Scale */
+  --font-size-xs: 0.75rem;      /* 12px */
+  --font-size-sm: 0.875rem;     /* 14px */
+  --font-size-base: 1rem;       /* 16px */
+  --font-size-md: 1.125rem;     /* 18px */
+  --font-size-lg: 1.25rem;      /* 20px */
+  --font-size-xl: 1.5rem;       /* 24px */
+  --font-size-2xl: 1.875rem;    /* 30px */
+  --font-size-3xl: 2.25rem;     /* 36px */
+  --font-size-4xl: 3rem;        /* 48px */
+  --font-size-5xl: 3.75rem;     /* 60px */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.15;
+  --line-height-snug: 1.3;
+  --line-height-base: 1.6;
+  --line-height-relaxed: 1.75;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+  --space-32: 8rem;     /* 128px */
+
+  /* Containers (Optimized for wide-screen displays extending closer to left & right edges, eliminating excess side margins) */
+  --container-max: min(96vw, 1780px);
+  --container-wide: min(96vw, 1780px);
+  --container-narrow: 1160px;
+  --container-padding: clamp(1rem, 1.8vw, 2rem);
+
+  /* Shadows (Natural, Non-AI Subtle Shading) */
+  --shadow-subtle: 0 1px 2px rgba(23, 35, 28, 0.04);
+  --shadow-sm: 0 2px 6px rgba(23, 35, 28, 0.06), 0 1px 2px rgba(23, 35, 28, 0.03);
+  --shadow-md: 0 6px 18px rgba(23, 35, 28, 0.07), 0 2px 5px rgba(23, 35, 28, 0.04);
+  --shadow-lg: 0 16px 36px rgba(23, 35, 28, 0.09), 0 4px 10px rgba(23, 35, 28, 0.04);
+  --shadow-elevated: 0 24px 52px rgba(23, 35, 28, 0.12), 0 8px 18px rgba(23, 35, 28, 0.05);
+
+  /* Border Radii */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --ease-2026: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 240ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 380ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Focus ring for WCAG 2.2 AA accessibility */
+  --focus-ring: 0 0 0 3px rgba(233, 184, 50, 0.55), 0 0 0 1px #174D35;
+}
+

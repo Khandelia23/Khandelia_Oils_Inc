@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block title %}Khandelia Oils Inc. — From Seed to Oil | Alberta Canola Processing{% endblock %}
+{% block meta_description %}Khandelia Oils Inc. is working toward establishing a Canadian canola and oilseed processing facility in Alberta, focused on mechanical expeller pressing.{% endblock %}
+
+{% block content %}
+<!-- 1. EDITORIAL HERO WITH CINEMATIC BACKGROUND VIDEO -->
+<section class="editorial-hero" aria-label="Hero Introduction">
+  <div class="hero-bg-wrapper">
+    <video
+      id="hero-video"
+      class="hero-video-bg"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster="/static/images/hero_video_poster.webp"
+      aria-hidden="true"
+    >
+      <source src="/static/video/hero_video_mobile.mp4" type="video/mp4" media="(max-width: 767px)">
+      <source src="/static/video/hero_video_720p.mp4" type="video/mp4" media="(max-width: 1024px)">
+      <source src="/static/video/hero_video_1080p.webm" type="video/webm">
+      <source src="/static/video/hero_video_1080p.mp4" type="video/mp4">
+      <img src="/static/images/hero_video_poster.webp" alt="Vibrant Canadian canola fields and processing in Alberta" class="hero-bg-img" width="1920" height="1080">
+    </video>
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="container container-wide hero-container" style="position: relative; z-index: 3;">
+    <div class="hero-content">
+      <span class="hero-eyebrow">Canadian Canola Processing</span>
+      <h1 class="hero-heading">From Seed to Oil.</h1>
+      <p class="hero-lead">Khandelia Oils Inc. is working toward establishing a Canadian canola and oilseed processing facility in Alberta, focused on mechanical expeller pressing.</p>
+
+      <div class="hero-actions">
+        <a href="/journey" class="btn btn-primary">
+          <span>Our Journey</span>
+          <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+        <a href="/process" class="btn btn-outline-white">
+          <span>Our Process</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. KEY HIGHLIGHTS BAR -->
+<section class="highlights-bar bg-pure-white" aria-label="Key Highlights">
+  <div class="container container-wide">
+    <div class="highlights-grid">
+      <!-- Highlight 1: Canadian Grown -->
+      <div class="highlight-item">
+        <div class="highlight-icon-wrap">
+          <picture>
+            <source type="image/avif" srcset="/static/images/icons/canadian-grown-canola-agriculture.avif">
+            <source type="image/webp" srcset="/static/images/icons/canadian-grown-canola-agriculture.webp">
+            <img src="/static/images/icons/canadian-grown-canola-agriculture.png" 
+                 alt="Canadian-grown canola agriculture with yellow canola flowers and Canadian maple leaf illustration." 
+                 class="highlight-icon-img"
+                 width="100" 
+                 height="100" 
+                 loading="eager" 
+                 decoding="async">
+          </picture>
+        </div>
+        <div class="highlight-text">
+          <div class="highlight-title">Canadian Grown</div>
+          <div class="highlight-subtitle">Locally sourced canola seed</div>
+        </div>
+      </div>
+
+      <!-- Highlight 2: Mechanically Pressed -->
+      <div class="highlight-item">
+        <div class="highlight-icon-wrap">
+          <picture>
+            <source type="image/avif" srcset="/static/images/icons/mechanical-canola-expeller-pressing.avif">
+            <source type="image/webp" srcset="/static/images/icons/mechanical-canola-expeller-pressing.webp">
+            <img src="/static/images/icons/mechanical-canola-expeller-pressing.png" 
+                 alt="Mechanical expeller pressing equipment for planned canola seed oil processing." 
+                 class="highlight-icon-img"
+                 width="100" 
+                 height="100" 
+                 loading="eager" 
+                 decoding="async">
+          </picture>
+        </div>
+        <div class="highlight-text">
+          <div class="highlight-title">Mechanically Pressed</div>
+          <div class="highlight-subtitle">Pure continuous expeller tech</div>
+        </div>
+      </div>
+
+      <!-- Highlight 3: High-Quality Canola Oil -->
+      <div class="highlight-item">
+        <div class="highlight-icon-wrap">
+          <picture>
+            <source type="image/avif" srcset="/static/images/icons/canola-oil-product-quality.avif">
+            <source type="image/webp" srcset="/static/images/icons/canola-oil-product-quality.webp">
+            <img src="/static/images/icons/canola-oil-product-quality.png" 
+                 alt="Golden canola oil bottle with canola flowers and seeds in a vintage illustration." 
+                 class="highlight-icon-img"
+                 width="100" 
+                 height="100" 
+                 loading="eager" 
+                 decoding="async">
+          </picture>
+        </div>
+        <div class="highlight-text">
+          <div class="highlight-title">High-Quality Canola Oil</div>
+          <div class="highlight-subtitle">Food, culinary &amp; industrial uses</div>
+        </div>
+      </div>
+
+      <!-- Highlight 4: Alberta Processing Facility -->
+      <div class="highlight-item">
+        <div class="highlight-icon-wrap">
+          <picture>
+            <source type="image/avif" srcset="/static/images/icons/alberta-canola-processing-facility.avif">
+            <source type="image/webp" srcset="/static/images/icons/alberta-canola-processing-facility.webp">
+            <img src="/static/images/icons/alberta-canola-processing-facility.png" 
+                 alt="Conceptual illustration of planned Alberta canola processing facility currently under development." 
+                 class="highlight-icon-img"
+                 width="100" 
+                 height="100" 
+                 loading="eager" 
+                 decoding="async">
+          </picture>
+        </div>
+        <div class="highlight-text">
+          <div class="highlight-title">Alberta Processing Facility</div>
+          <div class="highlight-subtitle"><span class="badge-under-dev">Conceptual Plan &bull; In Development</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. FEATURE SHOWCASE: FULL SCREEN FACILITY BANNER (CONNECTED TO HIGHLIGHTS BAR) -->
+<section class="section-facility-showcase section-facility-fullscreen" aria-labelledby="facility-heading">
+  <div class="facility-fullscreen-grid">
+    <!-- Media / Left Column: Crystal Clear Full Facility 3D Architectural Rendering With Company Logo Signage -->
+    <div class="facility-fullscreen-media">
+      <picture>
+        <source media="(max-width: 767px)" type="image/avif" srcset="/static/images/khandelia-oils-inc-modern-canola-processing-facility-mobile.avif">
+        <source media="(max-width: 767px)" type="image/webp" srcset="/static/images/khandelia-oils-inc-modern-canola-processing-facility-mobile.webp">
+        <source type="image/avif" srcset="/static/images/khandelia-oils-inc-modern-canola-processing-facility.avif">
+        <source type="image/webp" srcset="/static/images/khandelia-oils-inc-modern-canola-processing-facility.webp">
+        <img src="/static/images/khandelia-oils-inc-modern-canola-processing-facility.png"
+             srcset="/static/images/khandelia-oils-inc-modern-canola-processing-facility.png"
+             alt="Conceptual 3D architectural rendering of the planned Khandelia Oils Inc. canola processing facility in Alberta, Canada (facility currently in development stage)"
+             class="facility-fullscreen-img"
+             width="1619"
+             height="971"
+             loading="lazy"
+             decoding="async">
+      </picture>
+      <!-- Explicit Conceptual Rendering Notice Badge -->
+      <div class="facility-render-notice" role="note" aria-label="Conceptual Architectural Rendering Notice">
+        <span class="render-notice-badge">Conceptual Rendering</span>
+        <span class="render-notice-text">Alberta Facility &bull; Development Stage</span>
+      </div>
+    </div>
+
+    <!-- Content / Right Column: Deep Forest Green Box (Image 2 Exact Layout) -->
+    <div class="facility-fullscreen-content">
+      <div class="facility-fullscreen-inner">
+        <div class="facility-kicker-row">
+          <span class="facility-kicker-tag">Proposed Facility &bull; Target 2027</span>
+          <span class="facility-stage-badge">Development Stage</span>
+        </div>
+        <h2 id="facility-heading" class="facility-fullscreen-title">Building Alberta’s Next Canola Processing Facility</h2>
+        <div class="facility-gold-divider"></div>
+        <p class="facility-fullscreen-lead">
+          Khandelia Oils Inc. is actively advancing plans for an Alberta-based canola processing facility. Focused on pure Mechanical Expeller Pressing to produce high-quality canola oil and canola meal, supporting Canadian farmers and global markets.
+        </p>
+        <div class="facility-fullscreen-actions">
+          <a href="/about" class="btn btn-outline-white">
+            <span>About Us</span>
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. COMMERCIAL PARTNERSHIPS & INQUIRIES (WARM WHITE GROUNDING BANNER) -->
+<section class="section-home-connect bg-warm-white" aria-labelledby="connect-heading">
+  <div class="container container-wide">
+    <div class="home-connect-inner">
+      <div class="home-connect-text">
+        <span class="eyebrow" style="color: var(--color-gold, #E9B832);">Business &amp; Industry Partnerships</span>
+        <h2 id="connect-heading" class="home-connect-title">Connect with Khandelia Oils Inc.</h2>
+        <div class="gold-divider"></div>
+        <p class="home-connect-lead">
+          We welcome opportunities to connect with Canadian canola growers, feed manufacturers, equipment suppliers, and commercial partners as we develop our Alberta processing facility.
+        </p>
+      </div>
+      <div class="home-connect-actions">
+        <a href="/contact" class="btn btn-primary">
+          <span>Get in Touch</span>
+          <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+        <a href="/journey" class="btn btn-outline-forest">
+          <span>Our Journey</span>
+          <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+

@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: khandelia_web
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - DATABASE_URL=postgresql://khandelia_user:khandelia_secure_pass@db:5432/khandelia_db
+      - NOTIFICATION_EMAIL=ryaan@khandelia.ca
+      - SECRET_KEY=replace_with_prod_secret_key_64_bytes
+      - RATE_LIMIT_CONTACT=5/minute
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - khandelia_net
+
+  db:
+    image: postgres:16-alpine
+    container_name: khandelia_db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=khandelia_user
+      - POSTGRES_PASSWORD=khandelia_secure_pass
+      - POSTGRES_DB=khandelia_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U khandelia_user -d khandelia_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - khandelia_net
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  khandelia_net:
+    driver: bridge
+

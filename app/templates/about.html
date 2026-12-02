@@ -1,0 +1,1123 @@
+{% extends "base.html" %}
+
+{% block title %}About Us — Khandelia Oils Inc. | A Long-Term Vision for Alberta{% endblock %}
+{% block meta_description %}A Canadian oilseed processing company developing plans for an Alberta-based facility to process canola seed into oil and meal using mechanical expeller technology.{% endblock %}
+
+{% block content %}
+<style>
+/* ==========================================================================
+   ABOUT US PAGE — EXECUTIVE UI DESIGNER STYLING (BULLETPROOF & CACHE-SAFE)
+   ========================================================================== */
+
+/* 1. HERO BANNER */
+.about-hero-banner {
+  position: relative;
+  width: 100%;
+  min-height: clamp(380px, 32vw, 500px);
+  display: flex;
+  align-items: center;
+  background-color: #162B20;
+  overflow: hidden;
+}
+
+.about-hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 86% 25%;
+  z-index: 1;
+}
+
+.about-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(14, 34, 24, 0.93) 0%, rgba(14, 34, 24, 0.8) 42%, rgba(14, 34, 24, 0.24) 70%, rgba(14, 34, 24, 0.04) 100%);
+  z-index: 2;
+}
+
+.about-hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 640px;
+  padding: clamp(48px, 5vw, 72px) 0;
+}
+
+.about-hero-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.4rem, 4.2vw, 3.5rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.about-hero-divider {
+  width: 52px;
+  height: 3.5px;
+  background-color: #E9B832;
+  margin: 14px 0 16px 0;
+  border-radius: 2px;
+}
+
+.about-hero-sub {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(1rem, 1.3vw, 1.22rem);
+  color: #FFFFFF;
+  line-height: 1.55;
+  font-weight: 400;
+  margin: 0;
+  max-width: 680px;
+}
+
+/* 2. OUR STORY SECTION (3-COLUMN EXACT REFERENCE MATCH) */
+.about-story-section {
+  background-color: #FFFFFF !important;
+  padding: 4.5rem 0;
+  border-bottom: 1px solid rgba(22, 43, 32, 0.08);
+}
+
+.about-story-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1px 1.05fr 1.45fr;
+  align-items: center;
+  gap: clamp(1.75rem, 3vw, 3.5rem);
+}
+
+.story-col-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.story-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.2rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  color: #174D35;
+  margin: 0 0 1.25rem 0;
+  line-height: 1.18;
+}
+
+.story-body-text {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.98rem;
+  color: #2F3E35;
+  line-height: 1.7;
+  margin: 0 0 1.75rem 0;
+}
+
+.btn-story-journey {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #162B20;
+  color: #FFFFFF !important;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 13px 26px;
+  border-radius: 6px;
+  text-decoration: none;
+  width: fit-content;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(22, 43, 32, 0.16);
+}
+
+.btn-story-journey:hover {
+  background-color: #244634;
+  transform: translateX(3px);
+  color: #FFFFFF !important;
+}
+
+.story-v-divider {
+  width: 1px;
+  height: 280px;
+  background-color: #D6CEBE;
+}
+
+/* Center Pillars Column */
+.story-col-center {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.story-pillar-item {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.story-pillar-icon {
+  width: clamp(52px, 4.2vw, 64px);
+  height: clamp(52px, 4.2vw, 64px);
+  min-width: clamp(52px, 4.2vw, 64px);
+  max-width: clamp(52px, 4.2vw, 64px);
+  border-radius: 14px;
+  background: rgba(23, 77, 53, 0.08);
+  border: 1.5px solid rgba(23, 77, 53, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #174D35;
+  margin-top: 1px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(23, 77, 53, 0.06);
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.story-pillar-item:hover .story-pillar-icon {
+  transform: translateY(-2px) scale(1.05);
+  background-color: rgba(233, 184, 50, 0.18);
+  border-color: var(--color-gold, #E9B832);
+}
+
+.story-pillar-icon svg {
+  width: clamp(34px, 2.8vw, 42px) !important;
+  height: clamp(34px, 2.8vw, 42px) !important;
+  max-width: clamp(34px, 2.8vw, 42px) !important;
+  max-height: clamp(34px, 2.8vw, 42px) !important;
+  flex-shrink: 0 !important;
+  display: block;
+}
+
+.story-pillar-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.2rem, 1.4vw, 1.38rem);
+  font-weight: 700;
+  color: #162B20;
+  margin: 0 0 4px 0;
+  line-height: 1.25;
+}
+
+.story-pillar-desc {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(0.88rem, 1vw, 0.98rem);
+  color: #4B5950;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Right Carousel Column (Enlarged & Prominent) */
+.story-col-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.story-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  aspect-ratio: 3 / 2;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  box-shadow: 0 16px 40px rgba(22, 43, 32, 0.10);
+  border: 1px solid rgba(22, 43, 32, 0.08);
+  user-select: none;
+}
+
+.story-carousel-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #FFFFFF;
+}
+
+.story-carousel-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.45s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFFFF;
+}
+
+.story-carousel-slide picture {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.story-carousel-slide.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.carousel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  padding: 0;
+  margin: 0;
+  background-color: #FFFFFF;
+}
+
+.carousel-concept-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(14, 34, 24, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(233, 184, 50, 0.45);
+  color: #FAF8F5;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+  z-index: 5;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.carousel-concept-tag .concept-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-gold, #E9B832);
+  display: inline-block;
+}
+
+.carousel-caption-subtext {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(12.5px, 0.9vw, 13.5px);
+  color: #5A6A60;
+  margin-top: 14px;
+  margin-bottom: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  line-height: 1.5;
+  text-align: left;
+  max-width: 580px;
+}
+
+.carousel-caption-subtext svg {
+  color: #174D35;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Carousel Arrow Buttons */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(22, 43, 32, 0.12);
+  color: #162B20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: all 0.2s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  padding: 0;
+  opacity: 0;
+}
+
+.story-carousel:hover .carousel-btn {
+  opacity: 1;
+}
+
+.carousel-btn:hover {
+  background: #174D35;
+  color: #FFFFFF;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.prev-btn {
+  left: 12px;
+}
+
+.next-btn {
+  right: 12px;
+}
+
+/* Indicators / Dots */
+.carousel-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 5;
+  background: rgba(14, 34, 24, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dot-btn {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dot-btn.active {
+  width: 22px;
+  border-radius: 999px;
+  background: #E9B832;
+  box-shadow: 0 0 8px rgba(233, 184, 50, 0.7);
+}
+
+/* ==========================================================================
+   3. RESPONSIVE BREAKPOINTS (SCOPED TO <= 1366px, <= 1024px, <= 767px)
+   Large Desktop (>= 1367px / >= 1440px) remains 100% UNCHANGED.
+   ========================================================================== */
+
+/* Laptop (1025px - 1366px) */
+@media (max-width: 1366px) {
+  .about-hero-banner {
+    min-height: clamp(340px, 28vw, 420px);
+  }
+  .about-hero-bg {
+    object-fit: cover;
+    object-position: center;
+  }
+  .about-hero-overlay {
+    background: linear-gradient(90deg, rgba(14, 34, 24, 0.88) 0%, rgba(14, 34, 24, 0.62) 45%, rgba(14, 34, 24, 0.16) 76%, transparent 100%);
+  }
+  .about-hero-content {
+    max-width: 600px;
+    padding: clamp(48px, 4.5vw, 64px) 0;
+  }
+  .about-hero-title {
+    font-size: clamp(2.3rem, 3.8vw, 3.2rem);
+  }
+  .about-hero-divider {
+    width: 48px;
+    height: 3.5px;
+    margin: 12px 0 16px 0;
+  }
+  .about-hero-sub {
+    font-size: clamp(0.98rem, 1.25vw, 1.15rem);
+    max-width: 580px;
+  }
+
+  .about-story-section {
+    padding: 3.75rem 0;
+  }
+  .about-story-grid {
+    grid-template-columns: minmax(0, 1.05fr) 1px minmax(0, 1.05fr) minmax(0, 1.35fr);
+    gap: clamp(1.25rem, 2vw, 2.25rem);
+    align-items: center;
+  }
+  .story-heading {
+    font-size: clamp(2rem, 2.8vw, 2.45rem);
+  }
+  .story-v-divider {
+    height: 250px;
+  }
+  .story-pillar-icon {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    max-width: 52px;
+    border-radius: 12px;
+  }
+  .story-pillar-icon svg {
+    width: 32px !important;
+    height: 32px !important;
+    max-width: 32px !important;
+    max-height: 32px !important;
+  }
+  .story-pillar-title {
+    font-size: 1.2rem;
+  }
+  .story-pillar-desc {
+    font-size: 0.92rem;
+  }
+  .story-carousel {
+    max-width: 100%;
+    aspect-ratio: 16 / 11;
+  }
+}
+
+/* Tablet (768px - 1024px) */
+@media (max-width: 1024px) {
+  .about-hero-banner {
+    min-height: clamp(300px, 32vw, 360px);
+  }
+  .about-hero-bg {
+    object-fit: cover;
+    object-position: center;
+  }
+  .about-hero-overlay {
+    background: linear-gradient(90deg, rgba(14, 34, 24, 0.88) 0%, rgba(14, 34, 24, 0.60) 48%, rgba(14, 34, 24, 0.16) 78%, transparent 100%);
+  }
+  .about-hero-content {
+    max-width: 560px;
+    padding: clamp(40px, 4vw, 52px) 0;
+  }
+  .about-hero-title {
+    font-size: clamp(2.1rem, 3.5vw, 2.8rem);
+  }
+  .about-hero-divider {
+    width: 44px;
+    height: 3.5px;
+    margin: 12px 0 14px 0;
+  }
+  .about-hero-sub {
+    font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+    max-width: 520px;
+  }
+
+  .about-story-section {
+    padding: 56px 0;
+  }
+  .about-story-section .container {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  .about-story-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 2.5rem 2rem;
+    align-items: start;
+  }
+  .story-v-divider {
+    display: none;
+  }
+  .story-col-left {
+    justify-content: flex-start;
+  }
+  .story-col-right {
+    grid-column: 1 / -1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 0.5rem;
+  }
+  .story-carousel {
+    max-width: 600px;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+  }
+  .carousel-btn {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    opacity: 0.92;
+    pointer-events: auto;
+    top: 52%;
+  }
+  .prev-btn { left: 10px; }
+  .next-btn { right: 10px; }
+  .story-pillar-item {
+    gap: 1.15rem;
+  }
+  .story-pillar-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    max-width: 48px;
+    border-radius: 12px;
+  }
+  .story-pillar-icon svg {
+    width: 28px !important;
+    height: 28px !important;
+    max-width: 28px !important;
+    max-height: 28px !important;
+  }
+  .story-pillar-title {
+    font-size: 1.18rem;
+  }
+  .story-pillar-desc {
+    font-size: 0.9rem;
+  }
+}
+
+/* Tablet Single-Column Threshold (<= 880px) */
+@media (max-width: 880px) and (min-width: 768px) {
+  .about-story-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+  .story-col-right .story-carousel {
+    max-width: 560px;
+  }
+}
+
+/* Mobile (<= 767px) */
+@media (max-width: 767px) {
+  .about-hero-banner {
+    min-height: clamp(230px, 52vw, 290px);
+    align-items: flex-end;
+  }
+  .about-hero-bg {
+    object-fit: cover;
+    object-position: 75% center;
+  }
+  .about-hero-overlay {
+    background: linear-gradient(75deg, rgba(14, 34, 24, 0.84) 0%, rgba(14, 34, 24, 0.58) 50%, rgba(14, 34, 24, 0.16) 80%, rgba(14, 34, 24, 0.04) 100%);
+  }
+  .about-hero-content {
+    padding: 24px 0 22px;
+    max-width: 90%;
+  }
+  .about-hero-title {
+    font-size: clamp(2rem, 7vw, 2.5rem);
+    line-height: 1.15;
+  }
+  .about-hero-divider {
+    width: 40px;
+    height: 3px;
+    margin: 10px 0 14px 0;
+  }
+  .about-hero-sub {
+    font-size: clamp(0.92rem, 3.8vw, 1.05rem);
+    line-height: 1.5;
+  }
+
+  .about-story-section {
+    padding: 40px 0;
+  }
+  .about-story-section .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .about-story-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+  .story-v-divider {
+    display: none;
+  }
+  .story-heading {
+    font-size: clamp(1.85rem, 6vw, 2.25rem);
+    margin-bottom: 1rem;
+  }
+  .story-body-text {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+  .btn-story-journey {
+    min-height: 44px;
+    padding: 12px 22px;
+    font-size: 0.92rem;
+    width: auto;
+    min-width: 175px;
+    align-self: flex-start;
+  }
+  .story-col-center {
+    gap: 1.35rem;
+  }
+  .story-pillar-item {
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .story-pillar-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .story-pillar-icon svg {
+    width: 24px !important;
+    height: 24px !important;
+    max-width: 24px !important;
+    max-height: 24px !important;
+    flex-shrink: 0 !important;
+  }
+  .story-pillar-title {
+    font-size: 1.12rem;
+    margin-bottom: 2px;
+  }
+  .story-pillar-desc {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .story-col-right {
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+  .story-carousel {
+    max-width: 100%;
+    aspect-ratio: auto;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    overflow: hidden;
+    isolation: isolate;
+    transform: translateZ(0);
+    background: #162B20;
+  }
+  .story-carousel-track {
+    order: 1;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px 15px 0 0;
+  }
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    opacity: 0.92;
+    pointer-events: auto;
+    top: calc(50% - 18px);
+  }
+  .prev-btn { left: 8px; }
+  .next-btn { right: 8px; }
+  .carousel-dots {
+    bottom: 46px;
+    padding: 5px 12px;
+    gap: 6px;
+  }
+  .dot-btn {
+    width: 7px;
+    height: 7px;
+  }
+  .dot-btn.active {
+    width: 18px;
+  }
+  .carousel-concept-tag {
+    order: 2;
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 9px 12px;
+    border-radius: 0 0 15px 15px;
+    background: #162B20;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    color: #F5F2E8;
+    border: none;
+    border-top: 1px solid rgba(233, 184, 50, 0.3);
+    font-size: 11.5px;
+    line-height: 1.35;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    white-space: normal;
+    text-align: center;
+  }
+  .carousel-concept-tag .concept-dot {
+    width: 5px;
+    height: 5px;
+  }
+  .carousel-caption-subtext {
+    font-size: 12.5px;
+    line-height: 1.5;
+    text-align: left;
+    margin-top: 12px;
+  }
+}
+
+/* Small mobile (<= 420px) */
+@media (max-width: 420px) {
+  .carousel-concept-tag {
+    font-size: 11px;
+    padding: 8px 10px;
+    border-radius: 0 0 13px 13px;
+  }
+  .story-carousel {
+    aspect-ratio: auto;
+    border-radius: 14px;
+  }
+  .story-carousel-track {
+    border-radius: 13px 13px 0 0;
+  }
+  .carousel-btn {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+  }
+  .prev-btn { left: 6px; }
+  .next-btn { right: 6px; }
+}
+
+/* Extra-narrow mobile (<= 360px down to 320px) */
+@media (max-width: 360px) {
+  .about-story-section .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .about-hero-title {
+    font-size: 1.85rem;
+  }
+  .story-heading {
+    font-size: 1.75rem;
+  }
+  .story-pillar-item {
+    gap: 12px;
+  }
+  .story-pillar-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    max-width: 40px;
+  }
+  .story-pillar-icon svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+  .story-pillar-title {
+    font-size: 1.05rem;
+  }
+  .story-pillar-desc {
+    font-size: 0.84rem;
+  }
+  .btn-story-journey {
+    width: 100%;
+    justify-content: center;
+  }
+}
+</style>
+
+<!-- 1. Hero Banner with Canola Field and Mountains (Exact Mockup Match) -->
+<header class="about-hero-banner" aria-label="About Us Header">
+  <picture>
+    <source media="(max-width: 767px)" type="image/avif" srcset="/static/images/Khandelia_Oils_About_Us_Canola_Field_Banner-mobile.avif">
+    <source media="(max-width: 767px)" type="image/webp" srcset="/static/images/Khandelia_Oils_About_Us_Canola_Field_Banner-mobile.webp">
+    <source type="image/avif" srcset="/static/images/Khandelia_Oils_About_Us_Canola_Field_Banner.avif">
+    <source type="image/webp" srcset="/static/images/Khandelia_Oils_About_Us_Canola_Field_Banner.webp">
+    <img src="/static/images/Khandelia_Oils_About_Us_Canola_Field_Banner.png" 
+         alt="Canola flowers in Western Canadian field with snow-capped mountain backdrop" 
+         class="about-hero-bg" 
+         width="2172" 
+         height="724" 
+         fetchpriority="high" 
+         decoding="async">
+  </picture>
+  <div class="about-hero-overlay"></div>
+  <div class="container container-wide">
+    <div class="about-hero-content">
+      <h1 class="about-hero-title">About Us</h1>
+      <div class="about-hero-divider"></div>
+      <p class="about-hero-sub">
+        A Canadian oilseed processing company with a long-term vision for Alberta.
+      </p>
+    </div>
+  </div>
+</header>
+
+<!-- 2. Our Story Section: 3-Column Layout with Pillars & Oil Pour (Exact Mockup Match) -->
+<section class="about-story-section bg-pure-white" aria-labelledby="story-heading">
+  <div class="container container-wide">
+    <div class="about-story-grid">
+      
+      <!-- Left Column: Story & Journey Button -->
+      <div class="story-col-left">
+        <h2 id="story-heading" class="story-heading">Our Story</h2>
+        <p class="story-body-text">
+          Khandelia Oils Inc. is a Canadian company establishing a modern oilseed processing facility in Alberta. We are focused on processing Canadian-grown canola into high-quality canola oil and canola meal, creating value for farmers, customers, and the local economy.
+        </p>
+        <a href="/journey" class="btn-story-journey">
+          <span>Our Journey</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 18px; height: 18px; max-width: 18px; max-height: 18px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+      </div>
+
+      <!-- Vertical Divider Line -->
+      <div class="story-v-divider" aria-hidden="true"></div>
+
+      <!-- Center Column: 3 Pillars with Line Icons -->
+      <div class="story-col-center">
+        <!-- Pillar 1: Alberta Focused -->
+        <div class="story-pillar-item">
+          <div class="story-pillar-icon" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 38px; height: 38px; max-width: 38px; max-height: 38px;">
+              <path d="M6 34h32L27 12l-7 11-4-6L6 34z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="story-pillar-title">Alberta Focused</h3>
+            <p class="story-pillar-desc">
+              Investing in Alberta's agricultural sector and local communities.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pillar 2: Quality & Value -->
+        <div class="story-pillar-item">
+          <div class="story-pillar-icon" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 38px; height: 38px; max-width: 38px; max-height: 38px;">
+              <path d="M22 36V22"></path>
+              <path d="M22 22C14 22 10 14 10 8c6 0 12 4 12 14z"></path>
+              <path d="M22 26c6 0 12-4 12-10-6 0-12 2-12 10z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="story-pillar-title">Quality &amp; Value</h3>
+            <p class="story-pillar-desc">
+              Producing high-quality, expeller-pressed canola oil and canola meal.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pillar 3: Long-Term Vision -->
+        <div class="story-pillar-item">
+          <div class="story-pillar-icon" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 38px; height: 38px; max-width: 38px; max-height: 38px;">
+              <circle cx="22" cy="14" r="5"></circle>
+              <path d="M12 34c0-5.5 4.5-10 10-10s10 4.5 10 10"></path>
+              <circle cx="9" cy="18" r="3.5"></circle>
+              <path d="M4 34c0-3.5 2.5-6.5 6-7.5"></path>
+              <circle cx="35" cy="18" r="3.5"></circle>
+              <path d="M40 34c0-3.5-2.5-6.5-6-7.5"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="story-pillar-title">Long-Term Vision</h3>
+            <p class="story-pillar-desc">
+              Building a sustainable and competitive Canadian processing business.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Auto-Sliding 3-Image Product Carousel -->
+      <div class="story-col-right">
+        <div class="story-carousel" id="storyCarousel" aria-label="Khandelia Oils product showcase" role="region">
+          
+          <!-- Floating Concept Design Notice Badge -->
+          <div class="carousel-concept-tag" role="note" aria-label="Concept Packaging Design Notice">
+            <span class="concept-dot"></span>
+            <span>Concept Design &bull; Packaging Under Development</span>
+          </div>
+
+          <!-- Slide Track -->
+          <div class="story-carousel-track">
+            <!-- Slide 1: bottles -->
+            <div class="story-carousel-slide active" data-index="0">
+              <picture>
+                <source media="(max-width: 767px)" type="image/avif" srcset="/static/images/bottles-mobile.avif">
+                <source media="(max-width: 767px)" type="image/webp" srcset="/static/images/bottles-mobile.webp">
+                <source type="image/webp" srcset="/static/images/bottles.webp">
+                <img src="/static/images/bottles.png" 
+                     alt="Khandelia Oils Inc. concept packaging design for canola oil bottle product family" 
+                     class="carousel-img" 
+                     width="1536" 
+                     height="1024" 
+                     loading="eager" 
+                     decoding="async">
+              </picture>
+            </div>
+
+            <!-- Slide 2: khandelia-oils-inc-canola-oil-bottle-pouring-product-image -->
+            <div class="story-carousel-slide" data-index="1">
+              <picture>
+                <source media="(max-width: 767px)" type="image/avif" srcset="/static/images/khandelia-oils-inc-canola-oil-bottle-pouring-product-image-mobile.avif">
+                <source media="(max-width: 767px)" type="image/webp" srcset="/static/images/khandelia-oils-inc-canola-oil-bottle-pouring-product-image-mobile.webp">
+                <source type="image/avif" srcset="/static/images/khandelia-oils-inc-canola-oil-bottle-pouring-product-image.avif">
+                <source type="image/webp" srcset="/static/images/khandelia-oils-inc-canola-oil-bottle-pouring-product-image.webp">
+                <img src="/static/images/khandelia-oils-inc-canola-oil-bottle-pouring-product-image.png" 
+                     alt="Khandelia Oils pure canola oil concept bottle design with golden oil pouring" 
+                     class="carousel-img" 
+                     width="2602" 
+                     height="1632" 
+                     loading="lazy" 
+                     decoding="async">
+              </picture>
+            </div>
+
+            <!-- Slide 3: khandelia-oils-inc-canola-oil-supermarket-shopping-product-lifestyle -->
+            <div class="story-carousel-slide" data-index="2">
+              <picture>
+                <source media="(max-width: 767px)" type="image/avif" srcset="/static/images/khandelia-oils-inc-canola-oil-supermarket-shopping-product-lifestyle-mobile.avif">
+                <source media="(max-width: 767px)" type="image/webp" srcset="/static/images/khandelia-oils-inc-canola-oil-supermarket-shopping-product-lifestyle-mobile.webp">
+                <source type="image/webp" srcset="/static/images/khandelia-oils-inc-canola-oil-supermarket-shopping-product-lifestyle.webp">
+                <img src="/static/images/khandelia-oils-inc-canola-oil-supermarket-shopping-product-lifestyle.png" 
+                     alt="Consumer selecting Khandelia Oils canola oil concept bottle in retail supermarket" 
+                     class="carousel-img" 
+                     width="1536" 
+                     height="1024" 
+                     loading="lazy" 
+                     decoding="async">
+              </picture>
+            </div>
+          </div>
+
+          <!-- Carousel Controls -->
+          <button class="carousel-btn prev-btn" id="carouselPrev" aria-label="Previous slide" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button class="carousel-btn next-btn" id="carouselNext" aria-label="Next slide" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <!-- Indicators / Dots -->
+          <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Carousel navigation">
+            <button class="dot-btn active" data-slide="0" role="tab" aria-selected="true" aria-label="Slide 1"></button>
+            <button class="dot-btn" data-slide="1" role="tab" aria-selected="false" aria-label="Slide 2"></button>
+            <button class="dot-btn" data-slide="2" role="tab" aria-selected="false" aria-label="Slide 3"></button>
+          </div>
+
+        </div>
+
+        <!-- Packaging Disclaimer Caption -->
+        <p class="carousel-caption-subtext">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span>*Concept Design &ndash; Oil bottle packaging renders are shown for illustrative purposes; final commercial packaging and retail design may be refined prior to commercial production.</span>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Auto-Slide Carousel Script -->
+<script>
+(function() {
+  const carousel = document.getElementById('storyCarousel');
+  if (!carousel) return;
+
+  const slides = carousel.querySelectorAll('.story-carousel-slide');
+  const dots = carousel.querySelectorAll('.dot-btn');
+  const prevBtn = document.getElementById('carouselPrev');
+  const nextBtn = document.getElementById('carouselNext');
+  let currentIndex = 0;
+  let autoTimer = null;
+  const slideInterval = 2300; // Fast and dynamic auto-slide (2.3s)
+
+  function showSlide(index) {
+    if (index >= slides.length) index = 0;
+    if (index < 0) index = slides.length - 1;
+    currentIndex = index;
+
+    slides.forEach((slide, i) => {
+      if (i === currentIndex) {
+        slide.classList.add('active');
+      } else {
+        slide.classList.remove('active');
+      }
+    });
+
+    dots.forEach((dot, i) => {
+      if (i === currentIndex) {
+        dot.classList.add('active');
+        dot.setAttribute('aria-selected', 'true');
+      } else {
+        dot.classList.remove('active');
+        dot.setAttribute('aria-selected', 'false');
+      }
+    });
+  }
+
+  function startAutoSlide() {
+    stopAutoSlide();
+    autoTimer = setInterval(() => {
+      showSlide(currentIndex + 1);
+    }, slideInterval);
+  }
+
+  function stopAutoSlide() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  // Navigation events
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      showSlide(currentIndex + 1);
+      startAutoSlide();
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      showSlide(currentIndex - 1);
+      startAutoSlide();
+    });
+  }
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      showSlide(i);
+      startAutoSlide();
+    });
+  });
+
+  // Pause on hover
+  carousel.addEventListener('mouseenter', stopAutoSlide);
+  carousel.addEventListener('mouseleave', startAutoSlide);
+
+  // Touch-swipe support for mobile & tablet
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  carousel.addEventListener('touchstart', (e) => {
+    if (!e.changedTouches || e.changedTouches.length === 0) return;
+    touchStartX = e.changedTouches[0].clientX;
+    touchStartY = e.changedTouches[0].clientY;
+    stopAutoSlide();
+  }, { passive: true });
+
+  carousel.addEventListener('touchend', (e) => {
+    if (!e.changedTouches || e.changedTouches.length === 0) return;
+    const touchEndX = e.changedTouches[0].clientX;
+    const touchEndY = e.changedTouches[0].clientY;
+    const diffX = touchEndX - touchStartX;
+    const diffY = touchEndY - touchStartY;
+
+    if (Math.abs(diffX) > 35 && Math.abs(diffX) > Math.abs(diffY)) {
+      if (diffX < 0) {
+        showSlide(currentIndex + 1);
+      } else {
+        showSlide(currentIndex - 1);
+      }
+    }
+    startAutoSlide();
+  }, { passive: true });
+
+  // Start auto play
+  startAutoSlide();
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Khandelia Oils Inc. — From Seed to Oil | Canadian Canola Processing{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Khandelia Oils Inc. is establishing a Canadian mechanical-expeller canola and oilseed processing facility in Alberta. Pure, solvent-free mechanical pressing.{% endblock %}">
+  <link rel="canonical" href="{% block canonical %}https://khandelia.ca/{% endblock %}">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{% block og_url %}https://khandelia.ca/{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}Khandelia Oils Inc. — From Seed to Oil | Alberta Canola Processing{% endblock %}">
+  <meta property="og:description" content="{% block og_desc %}Establishing a modern mechanical-expeller canola oil and meal processing facility in Alberta, Canada. Solvent-free and sustainably focused.{% endblock %}">
+  <meta property="og:image" content="/static/images/NEW_logo.png">
+
+  <!-- Twitter Meta -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block tw_title %}Khandelia Oils Inc. — From Seed to Oil{% endblock %}">
+  <meta name="twitter:description" content="{% block tw_desc %}Canadian oilseed processing facility under development in Alberta, targeting 2027.{% endblock %}">
+  <meta name="twitter:image" content="/static/images/NEW_logo.png">
+
+  <!-- Favicons (Original Khandelia_logo Icon) -->
+  <link rel="icon" type="image/x-icon" href="/static/images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/images/apple-touch-icon.png">
+
+  <!-- Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Core CSS -->
+  <link rel="stylesheet" href="/static/css/design-system.css?v=20261123-v125">
+  <link rel="stylesheet" href="/static/css/layout.css?v=20261128-v149">
+  <link rel="stylesheet" href="/static/css/components.css?v=20261128-v148">
+  <link rel="stylesheet" href="/static/css/pages.css?v=20261123-v125">
+
+  <!-- JSON-LD Structured Data for Enterprise SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Khandelia Oils Inc.",
+    "url": "https://khandelia.ca",
+    "logo": "https://khandelia.ca/static/images/NEW_logo.png",
+    "description": "Canadian canola and oilseed processing company developing a mechanical expeller facility in Alberta.",
+    "email": "ryaan@khandelia.ca",
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "Alberta",
+      "addressCountry": "CA"
+    },
+    "sameAs": [
+      "https://www.instagram.com/khandeliaoils"
+    ]
+  }
+  </script>
+
+  <!-- Check Intro Splash State Before Render (Zero Flicker; Replays on Refresh) -->
+  <script>
+    (function() {
+      try {
+        const navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+        const navType = (navEntries && navEntries[0]) ? navEntries[0].type : (window.performance && performance.navigation ? (performance.navigation.type === 1 ? 'reload' : 'navigate') : '');
+        const isReload = navType === 'reload';
+
+        if (isReload) {
+          sessionStorage.removeItem('khandelia_intro_seen');
+        } else if (sessionStorage.getItem('khandelia_intro_seen')) {
+          document.documentElement.classList.add('intro-seen');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    html.intro-seen #brand-splash-screen { display: none !important; }
+  </style>
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <!-- Brand Intro Splash Screen (Once-Per-Session) -->
+  <div id="brand-splash-screen" class="brand-splash-overlay" role="dialog" aria-modal="true" aria-label="Welcome to Khandelia Oils Inc.">
+    <!-- Cinematic Sunrise Background -->
+    <picture class="splash-bg-media">
+      <source media="(max-width: 767px)" type="image/avif" srcset="/static/images/alberta-canola-field-sunrise-khandelia-oils-mobile.avif">
+      <source media="(max-width: 767px)" type="image/webp" srcset="/static/images/alberta-canola-field-sunrise-khandelia-oils-mobile.webp">
+      <source type="image/webp" srcset="/static/images/alberta-canola-field-sunrise-khandelia-oils.webp">
+      <img src="/static/images/alberta-canola-field-sunrise-khandelia-oils.png" 
+           alt="Sunrise over a blooming yellow canola field in Alberta, Canada — Khandelia Oils Inc."
+           width="2730"
+           height="1536"
+           loading="eager"
+           fetchpriority="high"
+           decoding="async">
+    </picture>
+    
+    <!-- Warm Deep Forest-Green Gradient Overlay -->
+    <div class="splash-backdrop-gradient" aria-hidden="true"></div>
+
+    <!-- Elevated Top-Center Brand Logo -->
+    <div class="splash-logo-card">
+      <picture>
+        <source type="image/webp" srcset="/static/images/khandelia-logo-intro.webp">
+        <img src="/static/images/khandelia-logo-intro.png" 
+             alt="Khandelia Oils Inc."
+             class="splash-logo-img" 
+             width="2170" 
+             height="725">
+      </picture>
+    </div>
+
+    <!-- Lower-Center Editorial Branding & Progress -->
+    <div class="splash-center-content">
+      <!-- Professional Development Status Badge -->
+      <div class="splash-status-pill">
+        <span class="status-pulse-dot" aria-hidden="true"></span>
+        <span>Project &amp; Website in Development &bull; Official Preview</span>
+      </div>
+
+      <div class="splash-tagline">From Seed to Oil</div>
+      
+      <div class="splash-divider" aria-hidden="true"></div>
+      
+      <div class="splash-subtext">ALBERTA CANOLA PROCESSING FACILITY &bull; TARGET 2027</div>
+
+      <div class="splash-progress-track" aria-hidden="true">
+        <div class="splash-progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- Subtle Skip Button -->
+    <button type="button" class="splash-skip-btn" id="splash-skip-btn" aria-label="Skip introduction">
+      Skip &rarr;
+    </button>
+  </div>
+
+  <!-- Accessible Skip to Content Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Primary Site Header -->
+  <header class="site-header{% if request and request.url.path == '/' %} navbar-transparent-hero{% endif %}" role="banner">
+    <div class="scroll-progress-thread" id="scroll-progress-thread" aria-hidden="true"></div>
+    <div class="container container-wide nav-container">
+      <a href="/" class="brand-link" aria-label="Khandelia Oils Inc. Home">
+        <picture class="brand-logo-picture brand-logo-dark">
+          <source type="image/avif" srcset="/static/images/website_logo.avif?v=20261121b">
+          <source type="image/webp" srcset="/static/images/website_logo.webp?v=20261121b">
+          <img src="/static/images/website_logo.png?v=20261121b" 
+               alt="Khandelia Oils Inc. Logo" 
+               class="brand-logo-img" 
+               width="2170" 
+               height="725" 
+               fetchpriority="high"
+               loading="eager"
+               decoding="async">
+        </picture>
+        {% if request and request.url.path == '/' %}
+        <picture class="brand-logo-picture brand-logo-light">
+          <source type="image/webp" srcset="/static/images/website_logo_footer.webp">
+          <img src="/static/images/website_logo_footer.png" 
+               alt="Khandelia Oils Inc. Logo" 
+               class="brand-logo-img" 
+               width="1961" 
+               height="603" 
+               fetchpriority="high"
+               loading="eager"
+               decoding="async">
+        </picture>
+        {% endif %}
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="desktop-nav" role="navigation" aria-label="Main Navigation">
+        <a href="/" class="nav-link {% if active_page == 'home' %}active{% endif %}" {% if active_page == 'home' %}aria-current="page"{% endif %}>Home</a>
+        <a href="/about" class="nav-link {% if active_page == 'about' %}active{% endif %}" {% if active_page == 'about' %}aria-current="page"{% endif %}>About Us</a>
+        <a href="/process" class="nav-link {% if active_page == 'process' %}active{% endif %}" {% if active_page == 'process' %}aria-current="page"{% endif %}>Our Process</a>
+        <a href="/journey" class="nav-link {% if active_page == 'journey' %}active{% endif %}" {% if active_page == 'journey' %}aria-current="page"{% endif %}>Our Journey</a>
+        <a href="/contact" class="nav-link {% if active_page == 'contact' %}active{% endif %}" {% if active_page == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+      </nav>
+
+      <!-- Executive CTA Button -->
+      <a href="/contact" class="header-cta-btn" aria-label="Connect with Khandelia Oils Inc.">
+        <span>Connect With Us</span>
+        <svg class="cta-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        <span class="hamburger-box" aria-hidden="true">
+          <span class="hamburger-inner"></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Overlay -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="mobile-nav-backdrop" aria-hidden="true"></div>
+    <div class="mobile-nav-content">
+      <div class="mobile-nav-header">
+        <a href="/" class="brand-link" aria-label="Khandelia Oils Inc. Home">
+          <picture>
+            <source type="image/webp" srcset="/static/images/website_logo.webp">
+            <img src="/static/images/website_logo.png" alt="Khandelia Oils Inc." style="height: 48px; width: auto; max-width: 170px; object-fit: contain;">
+          </picture>
+        </a>
+        <button class="mobile-close-btn" aria-label="Close navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav-body" aria-label="Mobile Navigation Links">
+        <ul class="mobile-nav-links">
+          <li>
+            <a href="/" class="mobile-nav-item {% if active_page == 'home' %}active{% endif %}" {% if active_page == 'home' %}aria-current="page"{% endif %}>
+              <span>Home</span>
+              <svg class="mobile-nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </li>
+          <li>
+            <a href="/about" class="mobile-nav-item {% if active_page == 'about' %}active{% endif %}" {% if active_page == 'about' %}aria-current="page"{% endif %}>
+              <span>About Us</span>
+              <svg class="mobile-nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </li>
+          <li>
+            <a href="/process" class="mobile-nav-item {% if active_page == 'process' %}active{% endif %}" {% if active_page == 'process' %}aria-current="page"{% endif %}>
+              <span>Our Process</span>
+              <svg class="mobile-nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </li>
+          <li>
+            <a href="/journey" class="mobile-nav-item {% if active_page == 'journey' %}active{% endif %}" {% if active_page == 'journey' %}aria-current="page"{% endif %}>
+              <span>Our Journey</span>
+              <svg class="mobile-nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </li>
+          <li>
+            <a href="/contact" class="mobile-nav-item {% if active_page == 'contact' %}active{% endif %}" {% if active_page == 'contact' %}aria-current="page"{% endif %}>
+              <span>Contact</span>
+              <svg class="mobile-nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </li>
+        </ul>
+
+        <div class="mobile-drawer-cta">
+          <a href="/contact" class="mobile-cta-btn">
+            <span>Connect With Us</span>
+            <svg class="cta-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+      </nav>
+
+      <div class="mobile-drawer-footer">
+        <p class="drawer-contact-label">Direct Inquiries</p>
+        <a href="mailto:ryaan@khandelia.ca" class="drawer-email-link">
+          <svg class="drawer-contact-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          <span>ryaan@khandelia.ca</span>
+        </a>
+        <p class="drawer-location">
+          <svg class="drawer-contact-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <span>Alberta, Canada (Facility Under Development)</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Landmark for Accessibility -->
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Editorial Site Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container container-wide">
+      <div class="footer-top-grid">
+        <!-- Brand Summary -->
+        <div class="footer-brand-col">
+          <a href="/" class="footer-brand-logo-link" aria-label="Khandelia Oils Inc. Home">
+            <picture>
+              <source type="image/webp" srcset="/static/images/website_logo_footer@1x.webp 1x, /static/images/website_logo_footer.webp 2x">
+              <img src="/static/images/website_logo_footer.png" 
+                   srcset="/static/images/website_logo_footer@1x.png 1x, /static/images/website_logo_footer.png 2x" 
+                   alt="Khandelia Oils Inc." 
+                   class="footer-logo-img" 
+                   width="1961" 
+                   height="603"
+                   loading="lazy">
+            </picture>
+          </a>
+          <p class="footer-tagline">“From Seed to Oil.”</p>
+          <p class="footer-desc">
+            Khandelia Oils Inc. is a Canadian oilseed processing company developing plans for an Alberta-based facility to produce high-quality expeller-pressed canola oil and canola meal.
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="footer-nav-col">
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/process">Our Process</a></li>
+            <li><a href="/journey">Our Journey</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Our Focus (Refined Project Expertise & Services) -->
+        <div class="footer-focus-col">
+          <h4 class="footer-heading">Our Focus</h4>
+          <ul class="footer-links">
+            <li><a href="/process#mechanical-expeller">Mechanical Expeller Processing</a></li>
+            <li><a href="/process#our-products">Canola Oil &amp; Meal</a></li>
+            <li><a href="/journey#facility-development">Alberta Processing Facility</a></li>
+            <li><a href="/journey#timeline">Project Development</a></li>
+            <li><a href="/contact?type=grower#contact-form">Grower Partnerships</a></li>
+          </ul>
+        </div>
+
+        <!-- Verified Contact Details -->
+        <div class="footer-contact-col">
+          <h4 class="footer-heading">Direct Inquiries</h4>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <div>
+              <a href="mailto:ryaan@khandelia.ca">ryaan@khandelia.ca</a>
+              <div class="footer-contact-sub">(Primary Contact)</div>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <div>
+              Alberta, Canada<br>
+              <span class="footer-contact-sub">(Facility Under Development)</span>
+            </div>
+          </div>
+
+          <div class="footer-social-row">
+            <a href="https://www.instagram.com/khandeliaoils" target="_blank" rel="noopener noreferrer" class="social-icon-btn footer-instagram-link" aria-label="Follow Khandelia Oils Inc. on Instagram">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="igFooterGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#FED373"/>
+                    <stop offset="25%" stop-color="#F15245"/>
+                    <stop offset="50%" stop-color="#D92E7F"/>
+                    <stop offset="75%" stop-color="#9B36B7"/>
+                    <stop offset="100%" stop-color="#4F5BD5"/>
+                  </linearGradient>
+                </defs>
+                <rect width="24" height="24" rx="6.5" ry="6.5" fill="url(#igFooterGradient)"/>
+                <rect x="4.75" y="4.75" width="14.5" height="14.5" rx="4" ry="4" stroke="#FFFFFF" stroke-width="1.6"/>
+                <circle cx="12" cy="12" r="3.6" stroke="#FFFFFF" stroke-width="1.6"/>
+                <circle cx="16.5" cy="7.5" r="1.1" fill="#FFFFFF"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regulatory & Planning Notice (PDF Strict Compliance) -->
+      <div class="footer-disclaimer-box" role="note" aria-label="Regulatory Notice">
+        <strong>Important Project Notice:</strong> Khandelia Oils Inc. is currently developing plans for an Alberta-based mechanical-expeller canola and oilseed processing facility with a planning capacity assumption of ~100 tonnes per day, subject to final engineering, site acquisition, and statutory approvals. The target production year of 2027 represents an aspirational planning target rather than a confirmed commercial commitment. The company publishes verified milestone statuses transparently.
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-copyright">
+          &copy; 2026 Khandelia Oils Inc. All rights reserved. | Canadian Canola Processing
+        </div>
+        <div class="footer-bottom-links">
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Use &amp; Disclaimers</a>
+          <a href="#preferences" onclick="window.openPrivacyPreferences(event)">Privacy Preferences</a>
+          <span class="footer-last-updated">Last Updated: November 2026</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Canadian Privacy (Alberta PIPA & PIPEDA) & Cookie Consent Banner -->
+  <div class="cookie-banner" id="cookie-consent-banner" role="dialog" aria-modal="true" aria-label="Privacy & Cookie Preferences">
+    <div class="cookie-banner-inner">
+      <div class="cookie-banner-text">
+        <strong>Privacy Policy &amp; Data Stewardship:</strong> Khandelia Oils Inc. respects your privacy in accordance with applicable Canadian privacy legislation, including Alberta's Personal Information Protection Act (PIPA) and PIPEDA. We use essential cookies for secure site navigation and anti-spam verification. We do not sell or trade personal information. Read our <a href="/privacy">Privacy Policy</a> to learn more.
+      </div>
+      <div class="cookie-banner-actions">
+        <button class="btn btn-primary btn-sm" id="cookie-accept-all">Accept All</button>
+        <button class="btn btn-outline-white btn-sm" id="cookie-essential-only">Essential Only</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Floating Arrow Button -->
+  <button type="button" 
+          id="back-to-top" 
+          class="back-to-top-btn" 
+          aria-label="Back to top" 
+          title="Back to top">
+    <svg class="back-to-top-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Core JavaScript -->
+  <script src="/static/js/main.js?v=20261116-v10"></script>
+  <script src="/static/js/consent.js?v=20261116-v10"></script>
+  
+  <!-- Automatic Section Alternation Engine: Strict Non-Hardcoded Alternation -->
+  <script>
+  (function() {
+    function enforceSectionAlternation() {
+      const main = document.getElementById('main-content');
+      if (!main) return;
+      const sections = Array.from(main.querySelectorAll(':scope > section, :scope > div > section, :scope > header'));
+      let lastLightColor = null;
+      
+      sections.forEach(function(sec) {
+        // Dark sections are intentional dark editorial surfaces
+        const isDark = sec.classList.contains('bg-forest') ||
+                       sec.classList.contains('section-facility-fullscreen') ||
+                       sec.classList.contains('process-products-section') ||
+                       sec.classList.contains('editorial-hero') ||
+                       sec.classList.contains('about-hero-banner') ||
+                       sec.classList.contains('process-hero-banner') ||
+                       sec.classList.contains('journey-hero-banner') ||
+                       sec.classList.contains('page-header') ||
+                       sec.classList.contains('surface-dark');
+        if (isDark) {
+          lastLightColor = null;
+          return;
+        }
+
+        // For adjacent light sections: strictly alternate between Warm White and Pure White
+        if (lastLightColor === '#F5F2E8') {
+          sec.style.setProperty('background-color', '#FFFFFF', 'important');
+          sec.classList.remove('bg-warm-white');
+          sec.classList.add('bg-pure-white');
+          lastLightColor = '#FFFFFF';
+        } else {
+          sec.style.setProperty('background-color', '#F5F2E8', 'important');
+          sec.classList.remove('bg-pure-white');
+          sec.classList.add('bg-warm-white');
+          lastLightColor = '#F5F2E8';
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', enforceSectionAlternation);
+    } else {
+      enforceSectionAlternation();
+    }
+  })();
+  </script>
+
+  <!-- Brand Intro Splash Controller (Once-Per-Session, Replays on Page Reload/Hard-Refresh, Dismiss on Click/Skip/Timeout) -->
+  <script>
+  (function() {
+    const splash = document.getElementById('brand-splash-screen');
+    if (!splash) return;
+
+    let isReload = false;
+    try {
+      const navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+      const navType = (navEntries && navEntries[0]) ? navEntries[0].type : (window.performance && performance.navigation ? (performance.navigation.type === 1 ? 'reload' : 'navigate') : '');
+      isReload = (navType === 'reload');
+    } catch(e) {}
+
+    let alreadySeen = false;
+    try {
+      if (isReload) {
+        sessionStorage.removeItem('khandelia_intro_seen');
+        alreadySeen = false;
+      } else {
+        alreadySeen = !!sessionStorage.getItem('khandelia_intro_seen');
+      }
+    } catch(e) {}
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (alreadySeen || prefersReduced) {
+      splash.style.display = 'none';
+      if (splash.parentNode) splash.parentNode.removeChild(splash);
+      return;
+    }
+
+    let isDismissed = false;
+    function dismissIntro() {
+      if (isDismissed) return;
+      isDismissed = true;
+      try {
+        sessionStorage.setItem('khandelia_intro_seen', 'true');
+      } catch(e) {}
+      
+      splash.classList.add('is-dismissing');
+      setTimeout(function() {
+        splash.style.display = 'none';
+        if (splash.parentNode) splash.parentNode.removeChild(splash);
+      }, 450);
+    }
+
+    // Dismiss on clicking anywhere on overlay
+    splash.addEventListener('click', function() {
+      dismissIntro();
+    });
+
+    // Skip button click
+    const skipBtn = document.getElementById('splash-skip-btn');
+    if (skipBtn) {
+      skipBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        dismissIntro();
+      });
+    }
+
+    // Dismiss on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        dismissIntro();
+      }
+    });
+
+    // Auto-dismiss after 1.8 seconds (1800ms)
+    setTimeout(function() {
+      dismissIntro();
+    }, 1800);
+  })();
+  </script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>
+

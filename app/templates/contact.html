@@ -1,0 +1,827 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us — Khandelia Oils Inc. | Connect with Our Team{% endblock %}
+{% block meta_description %}Have a question or want to learn more about our planned Alberta canola processing facility? Get in touch with the Khandelia Oils Inc. team.{% endblock %}
+
+{% block content %}
+<style>
+/* ==========================================================================
+   CONTACT US HERO BANNER — ROCKY MOUNTAINS & CANOLA FIELD (IMAGE 2 MATCH)
+   ========================================================================== */
+.contact-hero-banner {
+  position: relative;
+  width: 100%;
+  min-height: clamp(340px, 30vw, 480px);
+  display: flex;
+  align-items: center;
+  background-color: #174D35;
+  overflow: hidden;
+}
+
+.contact-hero-banner picture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.contact-hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right 30%;
+  display: block;
+}
+
+.contact-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(23, 77, 53, 0.88) 0%, rgba(23, 77, 53, 0.65) 42%, rgba(23, 77, 53, 0.15) 75%, transparent 100%);
+  z-index: 2;
+}
+
+.contact-hero-banner > .container {
+  position: relative;
+  z-index: 3;
+}
+
+.contact-hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 680px;
+  padding: clamp(48px, 5.5vw, 76px) 0;
+}
+
+.contact-hero-eyebrow {
+  display: inline-block;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-gold, #E9B832);
+  margin-bottom: 8px;
+}
+
+.contact-hero-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.4rem, 3.8vw, 3.5rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.12;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.contact-hero-divider {
+  width: 52px;
+  height: 3.5px;
+  background-color: var(--color-gold, #E9B832);
+  margin: 14px 0 16px;
+  border-radius: 2px;
+}
+
+.contact-hero-sub {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(1.05rem, 1.25vw, 1.25rem);
+  line-height: 1.5;
+  color: rgba(245, 242, 232, 0.95);
+  margin: 0;
+  max-width: 580px;
+}
+
+/* Base interactive links styling */
+.contact-interactive-link {
+  color: var(--color-forest, #174D35);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  transition: color 0.2s ease;
+}
+
+.contact-interactive-link:hover {
+  color: var(--color-forest-dark, #0f3524);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN BREAKPOINTS (TESTED ON ALL VIEWPORTS)
+   Scoped strictly within max-width queries to preserve Desktop (>=1367px)
+   ========================================================================== */
+
+/* Laptop & Compact Desktop (1025px – 1366px) */
+@media (max-width: 1366px) {
+  .contact-hero-banner {
+    min-height: clamp(320px, 26vw, 420px);
+  }
+
+  .contact-hero-banner > .container {
+  position: relative;
+  z-index: 3;
+}
+
+.contact-hero-content {
+    padding: clamp(40px, 4.5vw, 60px) 0;
+    max-width: 620px;
+  }
+
+  .contact-hero-title {
+    font-size: clamp(2.3rem, 3.4vw, 3rem);
+  }
+
+  .contact-hero-sub {
+    font-size: clamp(1rem, 1.2vw, 1.15rem);
+  }
+
+  section.contact-main-section {
+    padding-top: clamp(48px, 4.5vw, 64px) !important;
+    padding-bottom: clamp(56px, 5.5vw, 80px) !important;
+  }
+
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .contact-info-panel,
+  .contact-form-panel {
+    padding: clamp(24px, 2.5vw, 36px);
+  }
+
+  .contact-interactive-link,
+  .contact-detail-text a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* Tablet Landscape & Medium Screens (992px – 1024px) */
+@media (max-width: 1024px) {
+  .contact-hero-banner {
+    min-height: clamp(280px, 32vw, 360px);
+  }
+
+  .contact-hero-bg {
+    object-position: 75% 30%;
+  }
+
+  .contact-hero-banner > .container {
+  position: relative;
+  z-index: 3;
+}
+
+.contact-hero-content {
+    padding: 40px 0;
+    max-width: 560px;
+  }
+
+  .contact-hero-title {
+    font-size: clamp(2.1rem, 3.6vw, 2.6rem);
+  }
+
+  .contact-hero-sub {
+    font-size: 1.05rem;
+  }
+
+  section.contact-main-section {
+    padding-top: 52px !important;
+    padding-bottom: 64px !important;
+  }
+
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 28px;
+  }
+
+  .contact-info-panel,
+  .contact-form-panel {
+    padding: 28px;
+  }
+
+  .contact-interactive-link,
+  .contact-detail-text a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    font-size: 16px; /* Prevents auto-zoom on iOS */
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* Tablet Portrait (768px – 991px) */
+@media (max-width: 991px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .contact-info-panel,
+  .contact-form-panel {
+    padding: 32px;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .contact-detail-text a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* Mobile Devices (<= 767px) */
+@media (max-width: 767px) {
+  .contact-hero-banner {
+    min-height: clamp(230px, 52vw, 290px);
+    align-items: flex-end;
+  }
+
+  .contact-hero-bg {
+    object-position: 75% 35%;
+  }
+
+  .contact-hero-overlay {
+    background: linear-gradient(75deg, rgba(23, 77, 53, 0.84) 0%, rgba(23, 77, 53, 0.58) 50%, rgba(23, 77, 53, 0.16) 80%, rgba(23, 77, 53, 0.04) 100%);
+  }
+
+  .contact-hero-banner > .container {
+  position: relative;
+  z-index: 3;
+}
+
+.contact-hero-content {
+    padding: 24px 0 22px;
+    max-width: 90%;
+  }
+
+  .contact-hero-eyebrow {
+    font-size: 0.75rem;
+    margin-bottom: 6px;
+  }
+
+  .contact-hero-title {
+    font-size: clamp(1.9rem, 7.5vw, 2.35rem);
+    line-height: 1.15;
+  }
+
+  .contact-hero-divider {
+    width: 44px;
+    height: 3px;
+    margin: 10px 0 12px;
+  }
+
+  .contact-hero-sub {
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  /* Reduced excess vertical whitespace between Hero and Get in Touch card */
+  section.contact-main-section {
+    padding-top: 32px !important;
+    padding-bottom: 48px !important;
+  }
+
+  .contact-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  /* Tightened inner card padding for maximum usable width */
+  .contact-info-panel {
+    padding: 24px 18px;
+    border-radius: 14px;
+  }
+
+  .contact-form-panel {
+    padding: 24px 18px;
+    border-radius: 14px;
+  }
+
+  /* Detail Cards within Info Panel */
+  .contact-detail-card {
+    gap: 14px;
+    padding: 14px 0;
+  }
+
+  .contact-detail-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+  }
+
+  .contact-detail-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .contact-detail-text h4 {
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+  }
+
+  .contact-detail-text a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.4;
+  }
+
+  /* Regulatory Callout (Site Address Notice) */
+  .regulatory-callout {
+    padding: 16px;
+    border-radius: 10px;
+    margin-top: 20px !important;
+  }
+
+  .regulatory-callout h5 {
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .regulatory-callout p {
+    font-size: 0.8rem !important;
+    line-height: 1.55;
+  }
+
+  /* Form Controls & Layout */
+  .form-row-2 {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .form-input, .form-select, .form-textarea {
+    font-size: 16px !important; /* Prevents auto-zoom in iOS Safari */
+    padding: 12px 14px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 8px;
+  }
+
+  .form-select {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .form-textarea {
+    min-height: 130px;
+    resize: vertical;
+  }
+
+  .form-privacy-note {
+    font-size: 0.78rem;
+    line-height: 1.55;
+    margin-top: 14px;
+  }
+
+  .contact-submit-btn {
+    min-height: 48px;
+    width: 100%;
+    font-size: 0.95rem;
+    justify-content: center;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 8px;
+  }
+
+  .form-alert {
+    font-size: 0.85rem;
+    padding: 12px 14px;
+    line-height: 1.5;
+    word-break: break-word;
+  }
+}
+
+/* ==========================================================================
+   CUSTOM CORPORATE DROPDOWN (ALL SCREEN SIZES, ZERO MOBILE OVERFLOW)
+   ========================================================================== */
+.custom-select-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+
+.custom-select-wrapper.is-open {
+  z-index: 80;
+}
+
+.native-select-hidden {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  z-index: -1;
+}
+
+.custom-select-trigger {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  background-color: #FFFFFF;
+  border: 1.5px solid #D5DDD8;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: #17231C;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.custom-select-trigger:hover {
+  border-color: #9BB0A4;
+}
+
+.custom-select-trigger:focus-visible,
+.custom-select-wrapper.is-open .custom-select-trigger {
+  outline: none;
+  border-color: #174D35;
+  box-shadow: 0 0 0 3px rgba(23, 77, 53, 0.12);
+}
+
+.custom-select-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.custom-select-value.is-placeholder {
+  color: #6B7872;
+}
+
+.custom-select-chevron {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: #174D35;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.custom-select-wrapper.is-open .custom-select-chevron {
+  transform: rotate(180deg);
+}
+
+.custom-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(23, 77, 53, 0.18);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(15, 45, 30, 0.14), 0 2px 8px rgba(15, 45, 30, 0.06);
+  padding: 6px;
+  margin: 0;
+  list-style: none;
+  max-height: 260px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 60;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.985);
+  transform-origin: top center;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.custom-select-wrapper.is-open .custom-select-menu {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.custom-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  font-size: 0.94rem;
+  line-height: 1.4;
+  color: #17231C;
+  cursor: pointer;
+  white-space: normal;
+  word-break: break-word;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.custom-select-option + .custom-select-option {
+  margin-top: 2px;
+}
+
+.custom-select-option.is-highlighted,
+.custom-select-option:hover {
+  background-color: #F2F6F4;
+  color: #174D35;
+}
+
+.custom-select-option.is-selected {
+  background-color: #174D35;
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 #E9B832;
+}
+
+.custom-select-check {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: #E9B832;
+  opacity: 0;
+}
+
+.custom-select-option.is-selected .custom-select-check {
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .custom-select-trigger {
+    font-size: 16px;
+    padding: 12px 14px;
+    border-radius: 8px;
+  }
+  .custom-select-option {
+    font-size: 0.92rem;
+    padding: 11px 12px;
+  }
+}
+
+/* Extra-Narrow Screens (<= 420px) */
+@media (max-width: 420px) {
+  .contact-info-panel,
+  .contact-form-panel {
+    padding: 20px 14px;
+  }
+
+  .contact-detail-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+  }
+
+  .contact-detail-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .contact-detail-text h4 {
+    font-size: 0.88rem;
+  }
+
+  .contact-detail-text a {
+    font-size: 0.9rem;
+  }
+}
+
+/* Ultra-Narrow Screens (<= 360px) */
+@media (max-width: 360px) {
+  .contact-info-panel,
+  .contact-form-panel {
+    padding: 18px 12px;
+  }
+
+  .contact-hero-title {
+    font-size: 1.75rem;
+  }
+
+  .contact-hero-banner > .container {
+  position: relative;
+  z-index: 3;
+}
+
+.contact-hero-content {
+    padding: 22px 0;
+  }
+}
+</style>
+
+<!-- Page Header with Rocky Mountains & Canola Field (Image 2 Exact Match) -->
+<header class="contact-hero-banner" aria-label="Contact Header">
+  <picture>
+    <source media="(max-width: 767px)" type="image/avif" srcset="/static/images/khandelia-oils-inc-alberta-canadian-canola-fields-rocky-mountains-mobile.avif">
+    <source media="(max-width: 767px)" type="image/webp" srcset="/static/images/khandelia-oils-inc-alberta-canadian-canola-fields-rocky-mountains-mobile.webp">
+    <source type="image/avif" srcset="/static/images/khandelia-oils-inc-alberta-canadian-canola-fields-rocky-mountains.avif">
+    <source type="image/webp" srcset="/static/images/khandelia-oils-inc-alberta-canadian-canola-fields-rocky-mountains.webp">
+    <img src="/static/images/khandelia-oils-inc-alberta-canadian-canola-fields-rocky-mountains.png" 
+         alt="Beautiful yellow Canadian canola fields with the Rocky Mountains in Alberta, Canada, representing Khandelia Oils Inc." 
+         class="contact-hero-bg" 
+         width="2243" 
+         height="701" 
+         fetchpriority="high" 
+         decoding="async">
+  </picture>
+  <div class="contact-hero-overlay"></div>
+  <div class="container container-wide">
+    <div class="contact-hero-content">
+      <span class="contact-hero-eyebrow">Get In Touch</span>
+      <h1 class="contact-hero-title">Contact Us</h1>
+      <div class="contact-hero-divider"></div>
+      <p class="contact-hero-sub">
+        We’d be glad to connect with you.
+      </p>
+    </div>
+  </div>
+</header>
+
+<!-- Main Contact Section -->
+<section class="contact-main-section section-lg bg-warm-white" aria-labelledby="contact-heading">
+  <div class="container container-wide">
+    <div class="contact-grid">
+      <!-- Left: Get in Touch & Verified Details -->
+      <div class="contact-info-panel">
+        <span class="eyebrow">Direct Communications</span>
+        <h2 id="contact-heading" style="margin-bottom: var(--space-3); color: var(--color-charcoal-900);">Get in Touch</h2>
+        <div class="gold-divider"></div>
+        <p style="color: var(--color-charcoal-700); font-size: var(--font-size-base); line-height: 1.6; margin-bottom: var(--space-6);">
+          Have a question, partnership opportunity, or want to learn more about Khandelia Oils Inc.? We're always open to connecting with growers, commercial buyers, equipment partners, and community members.
+        </p>
+
+        <!-- Direct Email -->
+        <div class="contact-detail-card">
+          <div class="contact-detail-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          </div>
+          <div class="contact-detail-text">
+            <h4>Primary Email Inquiries</h4>
+            <p><a href="mailto:ryaan@khandelia.ca" class="contact-interactive-link">ryaan@khandelia.ca</a></p>
+            <span style="font-size: 0.72rem; color: var(--color-charcoal-400);">Verified primary contact address</span>
+          </div>
+        </div>
+
+        <!-- Facility Location -->
+        <div class="contact-detail-card">
+          <div class="contact-detail-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </div>
+          <div class="contact-detail-text">
+            <h4>Project Location</h4>
+            <p><strong>Alberta, Canada</strong></p>
+            <span style="font-size: 0.75rem; color: var(--color-charcoal-600);">(Processing Facility — Under Development)</span>
+          </div>
+        </div>
+
+        <!-- Social Media -->
+        <div class="contact-detail-card">
+          <div class="contact-detail-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5.5" ry="5.5"></rect>
+              <circle cx="12" cy="12" r="4.2"></circle>
+              <circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div class="contact-detail-text">
+            <h4>Social Channels</h4>
+            <p>
+              <a href="https://www.instagram.com/khandeliaoils" target="_blank" rel="noopener noreferrer" class="contact-interactive-link">
+                Instagram: @khandeliaoils &rarr;
+              </a>
+            </p>
+            <span style="font-size: 0.72rem; color: var(--color-charcoal-400);">Official company social handle</span>
+          </div>
+        </div>
+
+        <!-- Advisory Note -->
+        <div class="regulatory-callout" style="margin-top: var(--space-6); margin-bottom: 0;">
+          <h5>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            Site Address Notice
+          </h5>
+          <p style="font-size: var(--font-size-xs); margin-bottom: 0;">
+            In accordance with commercial confidentiality and corporate governance, specific facility civic addresses will be published following final land closing and municipal permit confirmation.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Functional Send Us a Message Form -->
+      <div class="contact-form-panel">
+        <span class="eyebrow">Online Inquiry</span>
+        <h3 style="margin-bottom: var(--space-2); color: var(--color-charcoal-900);">Send Us a Message</h3>
+        <p style="font-size: var(--font-size-sm); color: var(--color-charcoal-600); margin-bottom: var(--space-6);">
+          Fill out the form below. Inquiries are reviewed and routed to our executive team.
+        </p>
+
+        <!-- Alert Notification Box -->
+        <div id="form-alert" class="form-alert" role="alert" aria-live="polite"></div>
+
+        <form id="contact-form" novalidate>
+          <!-- Honeypot Field for Bot Trapping (Hidden from Humans) -->
+          <div class="honeypot-field" aria-hidden="true">
+            <label for="website_url">Website URL (leave blank)</label>
+            <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+          </div>
+
+          <!-- Name & Email Row -->
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="full_name" class="form-label">Full Name <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="full_name" name="full_name" class="form-input" placeholder="e.g. Sarah Henderson" required autocomplete="name">
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address <span class="required" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="e.g. sarah@example.com" required autocomplete="email">
+            </div>
+          </div>
+
+          <!-- Inquiry Category -->
+          <div class="form-group">
+            <label for="inquiry_type" id="inquiry_type_label" class="form-label">Inquiry Type <span class="required" aria-hidden="true">*</span></label>
+            <div class="custom-select-wrapper" data-custom-select="inquiry_type">
+              <select id="inquiry_type" name="inquiry_type" class="form-select native-select-hidden" required tabindex="-1" aria-hidden="true">
+                <option value="" disabled selected>Select an inquiry category...</option>
+                <option value="General Inquiry">General Corporate Inquiry</option>
+                <option value="Farmer & Grower Partnerships">Farmer &amp; Canola Grower Partnerships</option>
+                <option value="Commercial & Offtake Inquiries">Commercial &amp; Oil/Meal Offtake</option>
+                <option value="Supply & Equipment Services">Equipment, Engineering &amp; Vendor Services</option>
+                <option value="Investment & Financing">Investment, Financing &amp; Advisory</option>
+                <option value="Media & Press">Media, Press &amp; Public Relations</option>
+                <option value="Other">Other</option>
+              </select>
+              <button type="button"
+                      class="custom-select-trigger"
+                      id="inquiry_type_trigger"
+                      aria-haspopup="listbox"
+                      aria-expanded="false"
+                      aria-labelledby="inquiry_type_label inquiry_type_value">
+                <span id="inquiry_type_value" class="custom-select-value is-placeholder">Select an inquiry category...</span>
+                <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <ul class="custom-select-menu" id="inquiry_type_menu" role="listbox" tabindex="-1" aria-labelledby="inquiry_type_label"></ul>
+            </div>
+          </div>
+
+          <!-- Message Area -->
+          <div class="form-group">
+            <label for="message" class="form-label">Your Message <span class="required" aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" class="form-textarea" placeholder="Please describe your inquiry, operational requirements, or question in detail..." required minlength="10"></textarea>
+          </div>
+
+          <!-- Privacy Policy Check (Canada Compliance: Alberta PIPA & PIPEDA) -->
+          <p class="form-privacy-note">
+            By submitting this inquiry, you consent to the collection and use of your personal information solely to respond to your request, in accordance with our <a href="/privacy">Privacy Policy</a> and applicable Canadian privacy laws (Alberta PIPA and PIPEDA). We do not sell your personal information.
+          </p>
+
+          <!-- Submit Button -->
+          <div style="margin-top: var(--space-6);">
+            <button type="submit" class="btn btn-forest btn-lg contact-submit-btn" style="width: 100%;">
+              <span>Send Message</span>
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/forms.js?v=20261125-v137"></script>
+{% endblock %}
+
