@@ -94,6 +94,13 @@ function initContactForm() {
       return;
     }
 
+    const consent = form.querySelector('#privacy_consent');
+    if (consent && !consent.checked) {
+      showAlert('Please confirm your privacy consent before submitting.', 'error');
+      consent.focus();
+      return;
+    }
+
     // 4. API Submission Payload
     const payload = {
       full_name: fullName.value.trim(),

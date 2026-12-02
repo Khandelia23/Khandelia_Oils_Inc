@@ -578,6 +578,42 @@
   opacity: 1;
 }
 
+/* Corporate Privacy Consent Checkbox */
+.form-consent-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  background-color: #FAF8F5;
+  border: 1px solid rgba(23, 77, 53, 0.14);
+  border-radius: 10px;
+}
+
+.form-consent-checkbox {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  margin: 2px 0 0;
+  accent-color: #174D35;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.form-consent-label {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--color-charcoal-700, #3A4740);
+  cursor: pointer;
+  margin: 0;
+}
+
+.form-consent-label a {
+  color: #174D35;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 @media (max-width: 767px) {
   .custom-select-trigger {
     font-size: 16px;
@@ -802,10 +838,13 @@
             <textarea id="message" name="message" class="form-textarea" placeholder="Please describe your inquiry, operational requirements, or question in detail..." required minlength="10"></textarea>
           </div>
 
-          <!-- Privacy Policy Check (Canada Compliance: Alberta PIPA & PIPEDA) -->
-          <p class="form-privacy-note">
-            By submitting this inquiry, you consent to the collection and use of your personal information solely to respond to your request, in accordance with our <a href="/privacy">Privacy Policy</a> and applicable Canadian privacy laws (Alberta PIPA and PIPEDA). We do not sell your personal information.
-          </p>
+          <!-- Privacy Policy Consent (Canada Compliance: Alberta PIPA & PIPEDA) -->
+          <div class="form-consent-group">
+            <input type="checkbox" id="privacy_consent" name="privacy_consent" class="form-consent-checkbox" required>
+            <label for="privacy_consent" class="form-consent-label">
+              I consent to the collection and use of my personal information solely to respond to this inquiry, in accordance with the <a href="/privacy">Privacy Policy</a> and applicable Canadian privacy laws (Alberta PIPA &amp; PIPEDA). We do not sell your personal information. <span class="required" aria-hidden="true">*</span>
+            </label>
+          </div>
 
           <!-- Submit Button -->
           <div style="margin-top: var(--space-6);">
@@ -822,6 +861,6 @@
 {% endblock %}
 
 {% block extra_scripts %}
-<script src="/static/js/forms.js?v=20261125-v137"></script>
+<script src="/static/js/forms.js?v=20261202"></script>
 {% endblock %}
 

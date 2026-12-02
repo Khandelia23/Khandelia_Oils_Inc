@@ -28,13 +28,13 @@ class Settings(BaseSettings):
     USE_TEST_CONFIRMATION_EMAIL: bool = True
     USER_CONFIRMATION_TEST_EMAIL: str = "er.shivamwallu@gmail.com"
 
-    # Dual-Account Corporate SMTP Configuration (Automatic Quota Failover)
+    # Dual-Account Corporate SMTP Configuration (Loaded strictly from .env / Secrets Manager)
     SMTP_HOST: str = "smtp.gmail.com"
     SMTP_PORT: int = 587
-    PRIMARY_SMTP_USER: str = "noreplykogm@gmail.com"
-    PRIMARY_SMTP_PASSWORD: str = "eywx ymyd xntx mtrt"
-    SECONDARY_SMTP_USER: str = "chd.kogm@gmail.com"
-    SECONDARY_SMTP_PASSWORD: str = "piqv wcut yvxj mibn"
+    PRIMARY_SMTP_USER: str = ""
+    PRIMARY_SMTP_PASSWORD: str = ""
+    SECONDARY_SMTP_USER: str = ""
+    SECONDARY_SMTP_PASSWORD: str = ""
 
     # Google Sheets Webhook Integration
     GOOGLE_SHEETS_WEBHOOK_URL: str = ""
