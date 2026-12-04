@@ -3156,8 +3156,101 @@ html.intro-seen #brand-splash-screen {
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   .back-to-top-btn,
-  .back-to-top-btn .back-to-top-icon {
+  .back-to-top-btn .back-to-top-icon,
+  .floating-instagram-btn,
+  .floating-ig-tooltip {
     transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Floating Corporate Instagram Action Button
+   ========================================================================== */
+.floating-instagram-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 33px;
+  z-index: 41;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: bottom 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.floating-instagram-btn .floating-ig-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: block;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.24));
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.25s ease;
+}
+
+.floating-ig-tooltip {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  background: rgba(15, 45, 30, 0.95);
+  color: #FFFFFF;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(233, 184, 50, 0.45);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.floating-instagram-btn:hover {
+  transform: translateY(-2px);
+}
+
+.floating-instagram-btn:hover .floating-ig-icon {
+  transform: scale(1.06);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.32));
+}
+
+.floating-instagram-btn:hover .floating-ig-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.floating-instagram-btn:focus-visible {
+  outline: 2px solid var(--color-gold, #E9B832);
+  outline-offset: 4px;
+}
+
+@media (max-width: 767.98px) {
+  .floating-instagram-btn {
+    bottom: 12px;
+    right: 11px;
+    width: auto;
+    height: auto;
+    z-index: 99;
+  }
+  .floating-instagram-btn .floating-ig-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+  .floating-ig-tooltip {
+    display: none;
   }
 }
 

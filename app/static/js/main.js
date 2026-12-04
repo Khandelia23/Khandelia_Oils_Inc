@@ -165,24 +165,40 @@ function initRoadmapAnimations() {
  */
 function initBackToTop() {
   const btn = document.getElementById('back-to-top');
-  if (!btn) return;
+  const igBtn = document.getElementById('floating-instagram-btn');
+  if (!btn && !igBtn) return;
 
   const cookieBanner = document.getElementById('cookie-consent-banner');
 
   const updateBackToTop = () => {
-    // Scroll visibility trigger (> 350px)
-    if (window.scrollY > 350) {
-      btn.classList.add('is-visible');
-    } else {
-      btn.classList.remove('is-visible');
+    const isMobile = window.innerWidth <= 767;
+    const isScrolled = window.scrollY > 350;
+
+    if (btn) {
+      if (isScrolled) {
+        btn.classList.add('is-visible');
+      } else {
+        btn.classList.remove('is-visible');
+      }
     }
 
-    // Dynamic positioning if cookie banner is visible
-    if (cookieBanner && cookieBanner.classList.contains('active')) {
-      const bannerHeight = cookieBanner.offsetHeight || 90;
-      btn.style.bottom = `${bannerHeight + (window.innerWidth <= 767 ? 16 : 24)}px`;
-    } else {
-      btn.style.bottom = '';
+    const bannerActive = cookieBanner && cookieBanner.classList.contains('active');
+    const bannerHeight = bannerActive ? (cookieBanner.offsetHeight || 90) : 0;
+    const baseBottom = bannerActive
+      ? bannerHeight + (isMobile ? 16 : 24)
+      : (isMobile ? 12 : 28);
+
+    if (btn) {
+      btn.style.bottom = bannerActive ? `${baseBottom}px` : '';
+    }
+
+    if (igBtn) {
+      const stackOffset = (btn && isScrolled) ? (isMobile ? 44 : 58) : 0;
+      if (bannerActive || stackOffset > 0) {
+        igBtn.style.setProperty('bottom', `${baseBottom + stackOffset}px`, 'important');
+      } else {
+        igBtn.style.removeProperty('bottom');
+      }
     }
   };
 
