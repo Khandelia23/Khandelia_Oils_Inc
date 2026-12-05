@@ -521,14 +521,16 @@
   overscroll-behavior: contain;
   z-index: 60;
   opacity: 0;
+  visibility: hidden;
   transform: translateY(-6px) scale(0.985);
   transform-origin: top center;
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .custom-select-wrapper.is-open .custom-select-menu {
   opacity: 1;
+  visibility: visible;
   transform: translateY(0) scale(1);
   pointer-events: auto;
 }

@@ -4,15 +4,21 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initSmoothScroll();
   initHeaderScroll();
   initMobileNav();
   initHeroVideo();
+  initHeroTypewriter();
+  initHeroEntrance();
   initRoadmapAnimations();
   initBackToTop();
   initScrollProgressThread();
   initSeedToOilReveals();
   initProcessGoldenFlow();
   initJourneyGoldenTrack();
+  initHighlightsSequence();
+  initFacilityMediaArrival();
+  initTimelineSequence();
   initBannerParallax();
 });
 
@@ -212,13 +218,47 @@ function initBackToTop() {
 
   updateBackToTop();
 
-  btn.addEventListener('click', () => {
-    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReduced ? 'auto' : 'smooth'
+  // Trigger subtle one-shot intro micro-shake after hero typewriter completes (or after splash on sub-pages)
+  if (igBtn && !igBtn.dataset.introPlayed) {
+    const igIcon = igBtn.querySelector('.floating-ig-icon');
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (igIcon && !prefersReducedMotion) {
+      const playIntroShake = () => {
+        if (igBtn.dataset.introPlayed) return;
+        igBtn.dataset.introPlayed = 'true';
+        requestAnimationFrame(() => {
+          igIcon.classList.add('is-intro-shake');
+        });
+        igIcon.addEventListener('animationend', () => {
+          igIcon.classList.remove('is-intro-shake');
+        }, { once: true });
+      };
+
+      const typewriterHeadline = document.querySelector('h1.hero-heading[data-typewriter="true"]');
+      if (typewriterHeadline) {
+        window.addEventListener('khandelia:typewriterDone', () => {
+          setTimeout(playIntroShake, 450);
+        }, { once: true });
+      } else {
+        const splash = document.getElementById('brand-splash-screen');
+        if (splash && splash.style.display !== 'none') {
+          window.addEventListener('khandelia:splashDone', playIntroShake, { once: true });
+        } else {
+          playIntroShake();
+        }
+      }
+    }
+  }
+
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReduced ? 'auto' : 'smooth'
+      });
     });
-  });
+  }
 }
 
 /**
@@ -250,14 +290,328 @@ function initScrollProgressThread() {
 }
 
 /**
- * Signature "Seed to Oil" Scroll Reveals:
- * - Editorial headings, gold underline draws, cinematic image settle, and staggered cards
- * - Play-once via IntersectionObserver, respects prefers-reduced-motion
+ * Key Highlights Strip: Sequential 1 -> 4 Scroll-Triggered Entrance
+ * Animates each item one after another once when entering the viewport
+ */
+function initHighlightsSequence() {
+  const grid = document.querySelector('.highlights-grid');
+  if (!grid) return;
+
+  const items = Array.from(grid.querySelectorAll('.highlight-item'));
+  if (!items.length) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || !('IntersectionObserver' in window)) return;
+
+  items.forEach((item, idx) => {
+    item.style.setProperty('--hl-delay', `${idx * 160}ms`);
+  });
+
+  grid.classList.add('has-hl-seq');
+
+  const revealHighlights = () => {
+    window.requestAnimationFrame(() => {
+      grid.classList.add('is-highlights-revealed');
+    });
+  };
+
+  const rect = grid.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
+    revealHighlights();
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        revealHighlights();
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    rootMargin: '0px 0px -32px 0px',
+    threshold: 0.15
+  });
+
+  observer.observe(grid);
+  window.addEventListener('pageshow', () => {
+    const r = grid.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.96) {
+      revealHighlights();
+    }
+  });
+}
+
+/**
+ * Facility Showcase: Crisp "In" Arrival Effect for 3D Rendering
+ * Triggers once when split section enters viewport
+ */
+function initFacilityMediaArrival() {
+  const media = document.querySelector('.facility-fullscreen-media');
+  if (!media) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || !('IntersectionObserver' in window)) return;
+
+  media.classList.add('has-facility-in');
+
+  const arrive = () => {
+    window.requestAnimationFrame(() => {
+      media.classList.add('is-facility-arrived');
+    });
+  };
+
+  const rect = media.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
+    arrive();
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        arrive();
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    rootMargin: '0px 0px -36px 0px',
+    threshold: 0.14
+  });
+
+  observer.observe(media);
+  window.addEventListener('pageshow', () => {
+    const r = media.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.96) {
+      arrive();
+    }
+  });
+}
+
+/**
+ * Our Journey: Sequential 1 -> 7 Milestone Entrance Animation
+ * Triggers once when timeline enters viewport (or immediately if visible)
+ */
+function initTimelineSequence() {
+  const wrapper = document.querySelector('.timeline-horizontal-wrapper');
+  if (!wrapper) return;
+
+  const nodes = Array.from(wrapper.querySelectorAll('.timeline-node-item'));
+  if (!nodes.length) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || !('IntersectionObserver' in window)) return;
+
+  nodes.forEach((node, idx) => {
+    node.style.setProperty('--tl-delay', `${idx * 140}ms`);
+  });
+
+  wrapper.classList.add('has-tl-seq');
+
+  const revealTimeline = () => {
+    window.requestAnimationFrame(() => {
+      wrapper.classList.add('is-timeline-revealed');
+    });
+  };
+
+  const rect = wrapper.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+    revealTimeline();
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        revealTimeline();
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    rootMargin: '0px 0px -36px 0px',
+    threshold: 0.12
+  });
+
+  observer.observe(wrapper);
+  window.addEventListener('pageshow', () => {
+    const r = wrapper.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.96) {
+      revealTimeline();
+    }
+  });
+}
+
+/**
+ * Smooth Anchor Scrolling (Preserves crisp native wheel/trackpad scroll speed)
+ */
+function initSmoothScroll() {
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const id = anchor.getAttribute('href');
+      if (!id || id === '#') return;
+      const targetEl = document.querySelector(id);
+      if (!targetEl) return;
+      e.preventDefault();
+      const top = targetEl.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: prefersReduced ? 'auto' : 'smooth'
+      });
+    });
+  });
+}
+
+/**
+ * Hero Headline Typewriter Animation ("From Seed to Oil.")
+ * - Zero layout shift via invisible ghost text in grid-area: 1 / 1
+ * - Two-tone styling ("From Seed " + gold "to Oil.")
+ * - Smooth blinking cursor that fades out 1.5s after completion
+ * - Respects prefers-reduced-motion and syncs with splash dismissal
+ */
+function initHeroTypewriter() {
+  const h1 = document.querySelector('h1.hero-heading[data-typewriter="true"]');
+  if (!h1) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  const basePart = 'From Seed ';
+  const accentPart = 'to Oil.';
+  const fullText = basePart + accentPart;
+  const INITIAL_DELAY_MS = 250;
+  const CHAR_SPEED_MS = 72;
+  const CURSOR_FADE_DELAY_MS = 1500;
+
+  h1.innerHTML = '';
+  h1.classList.add('has-typewriter');
+
+  const ghost = document.createElement('span');
+  ghost.className = 'typewriter-ghost';
+  ghost.setAttribute('aria-hidden', 'true');
+  ghost.appendChild(document.createTextNode(basePart));
+  const ghostAccent = document.createElement('span');
+  ghostAccent.className = 'hero-accent';
+  ghostAccent.textContent = accentPart;
+  ghost.appendChild(ghostAccent);
+
+  const live = document.createElement('span');
+  live.className = 'typewriter-live';
+  live.setAttribute('aria-hidden', 'true');
+
+  const baseTextNode = document.createTextNode('');
+  const accentSpan = document.createElement('span');
+  accentSpan.className = 'hero-accent';
+  const cursor = document.createElement('span');
+  cursor.className = 'typewriter-cursor';
+
+  live.appendChild(baseTextNode);
+  live.appendChild(accentSpan);
+  live.appendChild(cursor);
+
+  h1.appendChild(ghost);
+  h1.appendChild(live);
+
+  let started = false;
+  const startTyping = () => {
+    if (started) return;
+    started = true;
+    let index = 0;
+
+    setTimeout(() => {
+      const tick = () => {
+        index += 1;
+        if (index <= basePart.length) {
+          baseTextNode.nodeValue = basePart.slice(0, index);
+        } else {
+          baseTextNode.nodeValue = basePart;
+          accentSpan.textContent = accentPart.slice(0, index - basePart.length);
+        }
+
+        if (index < fullText.length) {
+          setTimeout(tick, CHAR_SPEED_MS);
+        } else {
+          window.dispatchEvent(new CustomEvent('khandelia:typewriterDone'));
+          setTimeout(() => {
+            cursor.classList.add('is-done');
+          }, CURSOR_FADE_DELAY_MS);
+        }
+      };
+      tick();
+    }, INITIAL_DELAY_MS);
+  };
+
+  const splash = document.getElementById('brand-splash-screen');
+  if (splash && splash.style.display !== 'none') {
+    window.addEventListener('khandelia:splashDone', startTyping, { once: true });
+  } else {
+    startTyping();
+  }
+}
+
+/**
+ * Page-Load Hero / Header Sequence (Runs on ALL Pages, Synced with Splash)
+ */
+function initHeroEntrance() {
+  const heroContainer = document.querySelector(
+    '.hero-content, .about-hero-content, .process-hero-content, .journey-hero-content, .contact-hero-content, .privacy-hero-content, .terms-hero-content, .page-header'
+  );
+  if (!heroContainer) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  const h1 = heroContainer.querySelector('h1');
+  const isTypewriter = h1 && h1.hasAttribute('data-typewriter');
+  if (h1 && !isTypewriter && !h1.classList.contains('k-mask-heading')) {
+    const inner = document.createElement('span');
+    inner.className = 'k-mask-inner';
+    while (h1.firstChild) {
+      inner.appendChild(h1.firstChild);
+    }
+    h1.appendChild(inner);
+    h1.classList.add('k-mask-heading');
+  }
+
+  const siblings = Array.from(heroContainer.children).filter((el) => el !== h1 && el.tagName !== 'SCRIPT');
+  siblings.forEach((el, idx) => {
+    el.style.setProperty('--k-hero-delay', `${110 + idx * 85}ms`);
+    el.classList.add('k-hero-item');
+  });
+
+  const triggerHero = () => {
+    window.requestAnimationFrame(() => {
+      if (h1 && !isTypewriter) h1.classList.add('is-revealed');
+      siblings.forEach((el) => el.classList.add('is-revealed'));
+    });
+  };
+
+  const splash = document.getElementById('brand-splash-screen');
+  if (splash && splash.style.display !== 'none') {
+    window.addEventListener('khandelia:splashDone', triggerHero, { once: true });
+  } else {
+    triggerHero();
+  }
+}
+
+/**
+ * Signature "Seed to Oil" Scroll Reveals (All Pages):
+ * - Masked upward slide for section headings (h2, h3, h4)
+ * - Staggered upward glide for eyebrows, paragraphs, lists & CTAs
+ * - Scale-down settle (1.06 -> 1) for images, renders & diagrams
+ * - Staggered card grids + bfcache/navigation safety sweep
  */
 function initSeedToOilReveals() {
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced || !('IntersectionObserver' in window)) return;
 
+  const heroSelectors = '.hero-content, .about-hero-content, .process-hero-content, .journey-hero-content, .contact-hero-content, .privacy-hero-content, .terms-hero-content, .page-header';
+  const cardItemSelectors = '.highlight-item, .pillar-item, .process-step-node, .product-item-card, .glance-item, .contact-info-card, .about-card, .value-card, .milestone-card, .timeline-card, .info-card, .legal-card';
+
+  const isInsideHeroOrCard = (el) => Boolean(el.closest(heroSelectors) || el.closest(cardItemSelectors));
+
+  const allAnimated = [];
   const observeGroup = (elements, revealClass) => {
     if (!elements.length) return;
     const observer = new IntersectionObserver((entries, obs) => {
@@ -268,14 +622,15 @@ function initSeedToOilReveals() {
         }
       });
     }, {
-      rootMargin: '0px 0px -32px 0px',
-      threshold: 0.12
+      rootMargin: '0px 0px -36px 0px',
+      threshold: 0.08
     });
 
     elements.forEach((el) => {
       const rect = el.getBoundingClientRect();
       el.classList.add(revealClass);
-      if (rect.top < window.innerHeight * 0.94) {
+      allAnimated.push(el);
+      if (rect.top < window.innerHeight * 0.96) {
         window.requestAnimationFrame(() => el.classList.add('is-revealed'));
       } else {
         observer.observe(el);
@@ -283,11 +638,32 @@ function initSeedToOilReveals() {
     });
   };
 
-  // 1. Section headings (exclude hero H1s so above-the-fold stays instant)
-  const headings = Array.from(document.querySelectorAll(
-    'main h2, .section-heading, .facility-fullscreen-title, .timeline-section-title, .process-steps-title, .products-main-title, .expeller-intro-title'
-  ));
-  observeGroup(headings, 'k-reveal-heading');
+  // 1. Section headings (h2, h3, h4) with baseline mask slide
+  const rawHeadings = Array.from(document.querySelectorAll(
+    'main h2, main h3, main h4, .section-heading, .facility-fullscreen-title, .timeline-section-title, .process-steps-title, .products-main-title, .expeller-intro-title'
+  )).filter((el) => !isInsideHeroOrCard(el) && !el.classList.contains('k-mask-heading'));
+
+  const maskedHeadings = [];
+  const fallbackHeadings = [];
+  rawHeadings.forEach((heading) => {
+    const hasBlockChild = Array.from(heading.children).some((c) => {
+      const display = window.getComputedStyle(c).display;
+      return display === 'block' || display === 'flex' || display === 'grid';
+    });
+    if (!hasBlockChild && heading.childNodes.length > 0) {
+      const inner = document.createElement('span');
+      inner.className = 'k-mask-inner';
+      while (heading.firstChild) {
+        inner.appendChild(heading.firstChild);
+      }
+      heading.appendChild(inner);
+      maskedHeadings.push(heading);
+    } else {
+      fallbackHeadings.push(heading);
+    }
+  });
+  observeGroup(maskedHeadings, 'k-mask-heading');
+  observeGroup(fallbackHeadings, 'k-reveal-heading');
 
   // 2. Gold accent underlines
   const goldLines = Array.from(document.querySelectorAll(
@@ -295,27 +671,72 @@ function initSeedToOilReveals() {
   ));
   observeGroup(goldLines, 'k-draw-line');
 
-  // 3. Cinematic image settle (skip logos, splash, and small icons)
-  const images = Array.from(document.querySelectorAll(
-    '.facility-fullscreen-img, .process-stage-img, .product-card-img, .gallery-slide-img, .facility-render-img, .about-media-img, .journey-media-img'
+  // 3. Eyebrows, paragraphs, lists & CTA groups per section
+  const glideElements = [];
+  document.querySelectorAll('main section').forEach((section) => {
+    const items = Array.from(section.querySelectorAll(
+      '.section-eyebrow, .eyebrow, [class*="-eyebrow"], .section-lead, .section-subtitle, p, ul, ol, .cta-actions, .section-cta, .btn-group'
+    )).filter((el) => {
+      if (isInsideHeroOrCard(el)) return false;
+      if (el.closest('.custom-select-wrapper, [role="listbox"], [role="menu"], .dropdown-menu')) return false;
+      if (el.matches('.custom-select-menu, [role="listbox"], [role="menu"]')) return false;
+      if (el.closest('ul, ol') && el.tagName !== 'UL' && el.tagName !== 'OL') return false;
+      if (el.classList.contains('k-reveal-glide')) return false;
+      return true;
+    });
+    items.forEach((el, idx) => {
+      el.style.setProperty('--k-stagger-delay', `${Math.min(idx * 55, 240)}ms`);
+      glideElements.push(el);
+    });
+  });
+  observeGroup(glideElements, 'k-reveal-glide');
+
+  // 4. Images, renders & process visuals (curtain + scale 1.06 -> 1 with per-section stagger)
+  const imageSet = new Set(document.querySelectorAll(
+    '.facility-fullscreen-img, .process-stage-img, .product-card-img, .gallery-slide-img, .facility-render-img, .about-media-img, .journey-media-img, main section img'
   ));
+  const images = Array.from(imageSet).filter((img) => {
+    if (img.closest(heroSelectors)) return false;
+    if (img.classList.contains('brand-logo-img') || img.classList.contains('floating-ig-icon') || img.classList.contains('highlight-icon-img') || img.classList.contains('facility-fullscreen-img')) return false;
+    const w = img.getAttribute('width');
+    if (w && parseInt(w, 10) < 48) return false;
+    return true;
+  });
+  const sectionImgCounts = new WeakMap();
+  images.forEach((img) => {
+    const sec = img.closest('section') || document.body;
+    const idx = sectionImgCounts.get(sec) || 0;
+    sectionImgCounts.set(sec, idx + 1);
+    img.style.setProperty('--k-img-delay', `${Math.min(idx * 85, 255)}ms`);
+  });
   observeGroup(images, 'k-img-settle');
 
-  // 4. Staggered card groups
+  // 5. Staggered card groups across all pages (highlights-grid handled by initHighlightsSequence)
   const cardContainers = document.querySelectorAll(
-    '.highlights-grid, .pillars-grid, .process-pipeline-linear, .process-stacked-outputs, .products-grid-layout, .glance-grid, .contact-grid, .about-highlights-grid, .values-grid'
+    '.pillars-grid, .process-pipeline-linear, .process-stacked-outputs, .products-grid-layout, .glance-grid, .contact-grid, .about-highlights-grid, .values-grid, .timeline-cards-grid, .timeline-milestones-grid, .info-cards-grid, .contact-cards-stack'
   );
   const staggeredCards = [];
   cardContainers.forEach((container) => {
-    const cards = container.querySelectorAll(
-      '.highlight-item, .pillar-item, .process-step-node, .product-item-card, .glance-item, .contact-info-card, .about-card, .value-card'
-    );
+    const cards = container.querySelectorAll(cardItemSelectors);
     cards.forEach((card, idx) => {
       card.style.setProperty('--k-stagger-delay', `${Math.min(idx * 75, 300)}ms`);
       staggeredCards.push(card);
     });
   });
   observeGroup(staggeredCards, 'k-stagger-card');
+
+  // Safety sweep on bfcache restore or anchor jump so nothing ever stays hidden
+  const revealVisibleNow = () => {
+    allAnimated.forEach((el) => {
+      if (el.classList.contains('is-revealed')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.98) {
+        el.classList.add('is-revealed');
+      }
+    });
+  };
+  window.addEventListener('pageshow', revealVisibleNow);
+  window.addEventListener('hashchange', () => setTimeout(revealVisibleNow, 120));
 }
 
 /**
@@ -385,6 +806,158 @@ function initJourneyGoldenTrack() {
   }, { passive: true });
   window.addEventListener('resize', update, { passive: true });
   update();
+}
+
+/**
+ * Key Highlights Strip: Sequential 1 -> 4 Scroll-Triggered Entrance
+ * Animates each item one after another once when entering the viewport
+ */
+function initHighlightsSequence() {
+  const grid = document.querySelector('.highlights-grid');
+  if (!grid) return;
+
+  const items = Array.from(grid.querySelectorAll('.highlight-item'));
+  if (!items.length) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || !('IntersectionObserver' in window)) return;
+
+  items.forEach((item, idx) => {
+    item.style.setProperty('--hl-delay', `${idx * 160}ms`);
+  });
+
+  grid.classList.add('has-hl-seq');
+
+  const revealHighlights = () => {
+    window.requestAnimationFrame(() => {
+      grid.classList.add('is-highlights-revealed');
+    });
+  };
+
+  const rect = grid.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
+    revealHighlights();
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        revealHighlights();
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    rootMargin: '0px 0px -32px 0px',
+    threshold: 0.15
+  });
+
+  observer.observe(grid);
+  window.addEventListener('pageshow', () => {
+    const r = grid.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.96) {
+      revealHighlights();
+    }
+  });
+}
+
+/**
+ * Facility Showcase: Crisp "In" Arrival Effect for 3D Rendering
+ * Triggers once when split section enters viewport
+ */
+function initFacilityMediaArrival() {
+  const media = document.querySelector('.facility-fullscreen-media');
+  if (!media) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || !('IntersectionObserver' in window)) return;
+
+  media.classList.add('has-facility-in');
+
+  const arrive = () => {
+    window.requestAnimationFrame(() => {
+      media.classList.add('is-facility-arrived');
+    });
+  };
+
+  const rect = media.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
+    arrive();
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        arrive();
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    rootMargin: '0px 0px -36px 0px',
+    threshold: 0.14
+  });
+
+  observer.observe(media);
+  window.addEventListener('pageshow', () => {
+    const r = media.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.96) {
+      arrive();
+    }
+  });
+}
+
+/**
+ * Our Journey: Sequential 1 -> 7 Milestone Entrance Animation
+ * Triggers once when timeline enters viewport (or immediately if visible)
+ */
+function initTimelineSequence() {
+  const wrapper = document.querySelector('.timeline-horizontal-wrapper');
+  if (!wrapper) return;
+
+  const nodes = Array.from(wrapper.querySelectorAll('.timeline-node-item'));
+  if (!nodes.length) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || !('IntersectionObserver' in window)) return;
+
+  nodes.forEach((node, idx) => {
+    node.style.setProperty('--tl-delay', `${idx * 140}ms`);
+  });
+
+  wrapper.classList.add('has-tl-seq');
+
+  const revealTimeline = () => {
+    window.requestAnimationFrame(() => {
+      wrapper.classList.add('is-timeline-revealed');
+    });
+  };
+
+  const rect = wrapper.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+    revealTimeline();
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        revealTimeline();
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    rootMargin: '0px 0px -36px 0px',
+    threshold: 0.12
+  });
+
+  observer.observe(wrapper);
+  window.addEventListener('pageshow', () => {
+    const r = wrapper.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.96) {
+      revealTimeline();
+    }
+  });
 }
 
 /**

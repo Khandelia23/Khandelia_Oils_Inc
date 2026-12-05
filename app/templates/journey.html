@@ -609,6 +609,70 @@
   height: 14px;
 }
 
+/* Sequential Entrance Choreography (1 -> 7) */
+.timeline-horizontal-wrapper.has-tl-seq .timeline-node-item {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.96);
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--tl-delay, 0ms),
+              transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--tl-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.timeline-horizontal-wrapper.has-tl-seq.is-timeline-revealed .timeline-node-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.timeline-horizontal-wrapper.has-tl-seq .completed-node .node-check-badge {
+  opacity: 0;
+  transform: scale(0.45);
+}
+
+.timeline-horizontal-wrapper.has-tl-seq.is-timeline-revealed .completed-node .node-check-badge {
+  animation: tlCheckPop 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--tl-delay, 0ms) + 260ms) forwards;
+}
+
+.timeline-horizontal-wrapper.has-tl-seq.is-timeline-revealed .completed-node .timeline-circle-icon.icon-forest {
+  animation: tlCompletedSettle 0.85s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--tl-delay, 0ms) + 180ms) both;
+}
+
+@keyframes tlCheckPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tlCompletedSettle {
+  0% {
+    box-shadow: 0 8px 24px rgba(23, 77, 53, 0.28), 0 0 0 1px rgba(233, 184, 50, 0.25);
+  }
+  45% {
+    box-shadow: 0 12px 30px rgba(23, 77, 53, 0.34), 0 0 0 6px rgba(233, 184, 50, 0.28);
+  }
+  100% {
+    box-shadow: 0 8px 24px rgba(23, 77, 53, 0.28), 0 0 0 1px rgba(233, 184, 50, 0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-horizontal-wrapper.has-tl-seq .timeline-node-item,
+  .timeline-horizontal-wrapper.has-tl-seq .completed-node .node-check-badge {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
 .timeline-node-body {
   width: 100%;
 }

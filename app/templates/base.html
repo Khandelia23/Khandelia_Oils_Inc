@@ -34,7 +34,7 @@
   <!-- Core CSS -->
   <link rel="stylesheet" href="/static/css/design-system.css?v=20261123-v125">
   <link rel="stylesheet" href="/static/css/layout.css?v=20261203">
-  <link rel="stylesheet" href="/static/css/components.css?v=20261203b">
+  <link rel="stylesheet" href="/static/css/components.css?v=20261205h">
   <link rel="stylesheet" href="/static/css/pages.css?v=20261123-v125">
 
   <!-- JSON-LD Structured Data for Enterprise SEO -->
@@ -83,51 +83,50 @@
 <body>
   <!-- Brand Intro Splash Screen (Once-Per-Session) -->
   <div id="brand-splash-screen" class="brand-splash-overlay" role="dialog" aria-modal="true" aria-label="Welcome to Khandelia Oils Inc.">
-    <!-- Cinematic Sunrise Background -->
+    <!-- Blooming Canola & Clean White Editorial Background -->
     <picture class="splash-bg-media">
-      <source media="(max-width: 767px)" type="image/avif" srcset="/static/images/alberta-canola-field-sunrise-khandelia-oils-mobile.avif">
-      <source media="(max-width: 767px)" type="image/webp" srcset="/static/images/alberta-canola-field-sunrise-khandelia-oils-mobile.webp">
-      <source type="image/webp" srcset="/static/images/alberta-canola-field-sunrise-khandelia-oils.webp">
-      <img src="/static/images/alberta-canola-field-sunrise-khandelia-oils.png" 
-           alt="Sunrise over a blooming yellow canola field in Alberta, Canada — Khandelia Oils Inc."
-           width="2730"
+      <source type="image/webp" srcset="/static/images/alberta-canola-field-sunrise-khandelia-oils_2.webp?v=20261204e">
+      <img src="/static/images/alberta-canola-field-sunrise-khandelia-oils_2.png?v=20261204e" 
+           alt="Blooming yellow canola field in Alberta, Canada — Khandelia Oils Inc."
+           width="2752"
            height="1536"
            loading="eager"
            fetchpriority="high"
            decoding="async">
     </picture>
     
-    <!-- Warm Deep Forest-Green Gradient Overlay -->
+    <!-- Soft Top-White & Subtle Bottom Edge Scrim -->
     <div class="splash-backdrop-gradient" aria-hidden="true"></div>
 
-    <!-- Elevated Top-Center Brand Logo -->
-    <div class="splash-logo-card">
-      <picture>
-        <source type="image/webp" srcset="/static/images/khandelia-logo-intro.webp">
-        <img src="/static/images/khandelia-logo-intro.png" 
-             alt="Khandelia Oils Inc."
-             class="splash-logo-img" 
-             width="2170" 
-             height="725">
-      </picture>
-    </div>
-
-    <!-- Lower-Center Editorial Branding & Progress -->
-    <div class="splash-center-content">
-      <!-- Professional Development Status Badge -->
-      <div class="splash-status-pill">
-        <span class="status-pulse-dot" aria-hidden="true"></span>
-        <span>Project &amp; Website in Development &bull; Official Preview</span>
+    <!-- Top-Center White Area: Logo, Tagline & Development Status -->
+    <div class="splash-top-stack">
+      <div class="splash-logo-card">
+        <picture>
+          <source type="image/webp" srcset="/static/images/khandelia-logo-intro.webp">
+          <img src="/static/images/khandelia-logo-intro.png" 
+               alt="Khandelia Oils Inc."
+               class="splash-logo-img" 
+               width="2170" 
+               height="725">
+        </picture>
       </div>
 
-      <div class="splash-tagline">From Seed to Oil</div>
-      
-      <div class="splash-divider" aria-hidden="true"></div>
-      
-      <div class="splash-subtext">ALBERTA CANOLA PROCESSING FACILITY &bull; TARGET 2027</div>
+      <div class="splash-center-content">
+        <div class="splash-tagline">From Seed to Oil</div>
 
-      <div class="splash-progress-track" aria-hidden="true">
-        <div class="splash-progress-bar"></div>
+        <div class="splash-divider" aria-hidden="true"></div>
+
+        <!-- Professional Development Status Badge -->
+        <div class="splash-status-pill">
+          <span class="status-pulse-dot" aria-hidden="true"></span>
+          <span>Project in Development &bull; Official Preview</span>
+        </div>
+
+        <div class="splash-subtext">ALBERTA CANOLA PROCESSING FACILITY &bull; TARGET 2027</div>
+
+        <div class="splash-progress-track" aria-hidden="true">
+          <div class="splash-progress-bar"></div>
+        </div>
       </div>
     </div>
 
@@ -406,7 +405,7 @@
      aria-label="Follow Khandelia Oils Inc. on Instagram"
      title="Follow @khandeliaoils">
     <span class="floating-ig-tooltip" aria-hidden="true">Follow Us</span>
-    <svg class="floating-ig-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg class="floating-ig-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <linearGradient id="igFloatGradient" x1="0%" y1="100%" x2="100%" y2="0%">
           <stop offset="0%" stop-color="#FED373"/>
@@ -435,7 +434,7 @@
   </button>
 
   <!-- Core JavaScript -->
-  <script src="/static/js/main.js?v=20261203"></script>
+  <script src="/static/js/main.js?v=20261205g"></script>
   <script src="/static/js/consent.js?v=20261116-v10"></script>
   
   <!-- Automatic Section Alternation Engine: Strict Non-Hardcoded Alternation -->
@@ -529,6 +528,7 @@
       setTimeout(function() {
         splash.style.display = 'none';
         if (splash.parentNode) splash.parentNode.removeChild(splash);
+        window.dispatchEvent(new CustomEvent('khandelia:splashDone'));
       }, 450);
     }
 
