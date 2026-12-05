@@ -31,10 +31,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  {% if request and request.url.path == '/' %}
+  <!-- Preload Critical Above-the-Fold Media on Initial Home Visit -->
+  <link rel="preload" as="image" href="/static/images/alberta-canola-field-sunrise-khandelia-oils_2.avif?v=20261205l" type="image/avif" media="(min-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/static/images/alberta-canola-field-sunrise-khandelia-oils_2-mobile.avif?v=20261205l" type="image/avif" media="(max-width: 767px)" fetchpriority="high">
+  {% endif %}
+
   <!-- Core CSS -->
   <link rel="stylesheet" href="/static/css/design-system.css?v=20261123-v125">
-  <link rel="stylesheet" href="/static/css/layout.css?v=20261203">
-  <link rel="stylesheet" href="/static/css/components.css?v=20261205h">
+  <link rel="stylesheet" href="/static/css/layout.css?v=20261205b">
+  <link rel="stylesheet" href="/static/css/components.css?v=20261205k">
   <link rel="stylesheet" href="/static/css/pages.css?v=20261123-v125">
 
   <!-- JSON-LD Structured Data for Enterprise SEO -->
@@ -85,8 +91,11 @@
   <div id="brand-splash-screen" class="brand-splash-overlay" role="dialog" aria-modal="true" aria-label="Welcome to Khandelia Oils Inc.">
     <!-- Blooming Canola & Clean White Editorial Background -->
     <picture class="splash-bg-media">
-      <source type="image/webp" srcset="/static/images/alberta-canola-field-sunrise-khandelia-oils_2.webp?v=20261204e">
-      <img src="/static/images/alberta-canola-field-sunrise-khandelia-oils_2.png?v=20261204e" 
+      <source media="(max-width: 767px)" type="image/avif" srcset="/static/images/alberta-canola-field-sunrise-khandelia-oils_2-mobile.avif?v=20261205l">
+      <source media="(max-width: 767px)" type="image/webp" srcset="/static/images/alberta-canola-field-sunrise-khandelia-oils_2-mobile.webp?v=20261205l">
+      <source type="image/avif" srcset="/static/images/alberta-canola-field-sunrise-khandelia-oils_2.avif?v=20261205l">
+      <source type="image/webp" srcset="/static/images/alberta-canola-field-sunrise-khandelia-oils_2.webp?v=20261205l">
+      <img src="/static/images/alberta-canola-field-sunrise-khandelia-oils_2.png?v=20261205l" 
            alt="Blooming yellow canola field in Alberta, Canada — Khandelia Oils Inc."
            width="2752"
            height="1536"
@@ -434,7 +443,7 @@
   </button>
 
   <!-- Core JavaScript -->
-  <script src="/static/js/main.js?v=20261205g"></script>
+  <script src="/static/js/main.js?v=20261205l"></script>
   <script src="/static/js/consent.js?v=20261116-v10"></script>
   
   <!-- Automatic Section Alternation Engine: Strict Non-Hardcoded Alternation -->

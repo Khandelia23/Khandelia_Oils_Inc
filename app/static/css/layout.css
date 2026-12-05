@@ -187,8 +187,8 @@ form[id="contact-form"],
 
 .site-header.navbar-transparent-hero:not(.scrolled) .brand-link {
   background: #FFFFFF;
-  padding: 6px 12px;
-  border-radius: 10px;
+  padding: 5px 10px;
+  border-radius: 9px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
 }
 
@@ -1399,19 +1399,20 @@ p {
   }
 
   .site-header.navbar-transparent-hero:not(.scrolled) .brand-link {
-    padding: 4px 9px;
-    border-radius: 8px;
+    padding: 3px 7px;
+    border-radius: 7px;
   }
 
   .site-header.navbar-transparent-hero:not(.scrolled) .brand-logo-img {
-    height: 34px;
-    max-height: 34px;
+    height: 36px;
+    max-height: 36px;
+    max-width: 144px;
   }
 
   .site-header.navbar-transparent-hero:not(.scrolled) .mobile-toggle {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 8px;
   }
 
   .site-header.navbar-transparent-hero:not(.scrolled) .mobile-toggle:hover {
@@ -1435,9 +1436,9 @@ p {
 
   .nav-container,
   .site-header.scrolled .nav-container {
-    height: 62px;
-    padding-left: 16px;
-    padding-right: 16px;
+    height: 58px;
+    padding-left: 18px;
+    padding-right: 18px;
   }
 
   .brand-link {
@@ -1461,10 +1462,10 @@ p {
 
   .brand-logo-img,
   .site-header.scrolled .brand-logo-img {
-    height: 38px;
-    max-height: 38px;
+    height: 36px;
+    max-height: 36px;
     width: auto;
-    max-width: 155px;
+    max-width: 144px;
     object-fit: contain;
     display: block;
     visibility: visible;
@@ -1476,23 +1477,29 @@ p {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    min-height: 42px;
+    gap: 4px;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
     background: rgba(23, 77, 53, 0.04);
     border: 1px solid rgba(23, 77, 53, 0.16);
-    border-radius: 10px;
+    border-radius: 8px;
     padding: 0;
     box-sizing: border-box;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
+  }
+
+  .mobile-toggle::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
   }
 
   .hamburger-box {
-    width: 20px;
-    height: 14px;
+    width: 17px;
+    height: 12px;
     position: relative;
     display: block;
     margin: 0;
@@ -1504,8 +1511,8 @@ p {
   .hamburger-inner::after {
     left: 0;
     right: auto;
-    width: 20px;
-    height: 2px;
+    width: 17px;
+    height: 1.75px;
     background-color: var(--color-forest, #174D35);
     border-radius: 2px;
     margin: 0;
@@ -1514,17 +1521,17 @@ p {
   }
 
   .hamburger-inner {
-    top: 6px;
+    top: 5px;
   }
 
   .hamburger-inner::before {
     content: '';
-    top: -6px;
+    top: -5px;
   }
 
   .hamburger-inner::after {
     content: '';
-    top: 6px;
+    top: 5px;
   }
 
   .mobile-toggle.is-active .hamburger-inner,
@@ -1910,11 +1917,16 @@ p {
     padding-right: 16px;
   }
 
+  .site-header.navbar-transparent-hero:not(.scrolled) .brand-link {
+    padding: 3px 7px;
+  }
+
+  .site-header.navbar-transparent-hero:not(.scrolled) .brand-logo-img,
   .brand-logo-img,
   .site-header.scrolled .brand-logo-img {
-    height: 36px;
-    max-height: 36px;
-    max-width: 130px;
+    height: 34px;
+    max-height: 34px;
+    max-width: 132px;
   }
 
   .footer-top-grid {

@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFacilityMediaArrival();
   initTimelineSequence();
   initBannerParallax();
+  initSmartRoutePrefetch();
 });
 
 /**
@@ -108,22 +109,95 @@ function initMobileNav() {
 
 /**
  * Accessible Hero Video Background Controller
- * Handles prefers-reduced-motion and tab visibility power management.
+ * Ensures immediate mobile (iOS/Android) autoplay on load, retries on media readiness,
+ * and gracefully falls back to poster only on strict Low Power Mode blocks.
  */
 function initHeroVideo() {
   const video = document.getElementById('hero-video');
   if (!video) return;
 
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.setAttribute('muted', '');
+  video.setAttribute('playsinline', '');
+  video.setAttribute('webkit-playsinline', '');
+
+  let gestureAttached = false;
+  const attachGestureResume = () => {
+    if (gestureAttached) return;
+    gestureAttached = true;
+    const resumeOnGesture = () => {
+      if (motionQuery.matches) return;
+      video.muted = true;
+      video.play().then(() => {
+        video.style.opacity = '1';
+      }).catch(() => {});
+    };
+    window.addEventListener('touchstart', resumeOnGesture, { once: true, passive: true });
+    window.addEventListener('touchmove', resumeOnGesture, { once: true, passive: true });
+    window.addEventListener('pointerdown', resumeOnGesture, { once: true, passive: true });
+    window.addEventListener('click', resumeOnGesture, { once: true, passive: true });
+    window.addEventListener('scroll', resumeOnGesture, { once: true, passive: true });
+  };
+
+  const attemptPlay = () => {
+    if (motionQuery.matches) {
+      video.pause();
+      return;
+    }
+    video.muted = true;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise.then(() => {
+        video.style.opacity = '1';
+      }).catch((err) => {
+        if (err && err.name === 'NotAllowedError') {
+          video.style.opacity = '0';
+          attachGestureResume();
+        }
+      });
+    }
+  };
+
+  video.addEventListener('playing', () => {
+    video.style.opacity = '1';
+  });
+
+  ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough'].forEach((evt) => {
+    video.addEventListener(evt, () => {
+      if (!motionQuery.matches && video.paused) {
+        attemptPlay();
+      }
+    }, { passive: true });
+  });
+
+  window.addEventListener('pageshow', () => {
+    if (!motionQuery.matches && video.paused) {
+      attemptPlay();
+    }
+  }, { passive: true });
+
+  // If splash screen is tapped/skipped on mobile, use that gesture to unlock video immediately
+  const splash = document.getElementById('brand-splash-screen');
+  if (splash) {
+    splash.addEventListener('pointerdown', attemptPlay, { once: true, passive: true });
+    splash.addEventListener('touchstart', attemptPlay, { once: true, passive: true });
+  }
+
   if (motionQuery.matches) {
     video.pause();
+  } else {
+    attemptPlay();
+    window.addEventListener('khandelia:splashDone', attemptPlay, { once: true });
   }
 
   motionQuery.addEventListener('change', (e) => {
     if (e.matches) {
       video.pause();
     } else {
-      video.play().catch(() => {});
+      attemptPlay();
     }
   });
 
@@ -131,7 +205,7 @@ function initHeroVideo() {
     if (document.hidden) {
       if (!video.paused) video.pause();
     } else if (!motionQuery.matches && video.paused) {
-      video.play().catch(() => {});
+      attemptPlay();
     }
   });
 }
@@ -218,33 +292,30 @@ function initBackToTop() {
 
   updateBackToTop();
 
-  // Trigger subtle one-shot intro micro-shake after hero typewriter completes (or after splash on sub-pages)
-  if (igBtn && !igBtn.dataset.introPlayed) {
+  // Trigger subtle periodic micro-shake after hero typewriter completes (or after splash on sub-pages)
+  if (igBtn && !igBtn.dataset.shakeStarted) {
     const igIcon = igBtn.querySelector('.floating-ig-icon');
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (igIcon && !prefersReducedMotion) {
-      const playIntroShake = () => {
-        if (igBtn.dataset.introPlayed) return;
-        igBtn.dataset.introPlayed = 'true';
+      const startPeriodicShake = () => {
+        if (igBtn.dataset.shakeStarted) return;
+        igBtn.dataset.shakeStarted = 'true';
         requestAnimationFrame(() => {
-          igIcon.classList.add('is-intro-shake');
+          igIcon.classList.add('is-periodic-shake');
         });
-        igIcon.addEventListener('animationend', () => {
-          igIcon.classList.remove('is-intro-shake');
-        }, { once: true });
       };
 
       const typewriterHeadline = document.querySelector('h1.hero-heading[data-typewriter="true"]');
       if (typewriterHeadline) {
         window.addEventListener('khandelia:typewriterDone', () => {
-          setTimeout(playIntroShake, 450);
+          setTimeout(startPeriodicShake, 450);
         }, { once: true });
       } else {
         const splash = document.getElementById('brand-splash-screen');
         if (splash && splash.style.display !== 'none') {
-          window.addEventListener('khandelia:splashDone', playIntroShake, { once: true });
+          window.addEventListener('khandelia:splashDone', startPeriodicShake, { once: true });
         } else {
-          playIntroShake();
+          startPeriodicShake();
         }
       }
     }
@@ -996,4 +1067,74 @@ function initBannerParallax() {
     }
   }, { passive: true });
   update();
+}
+
+/**
+ * Smart Idle & Network-Aware Route Prefetching
+ * - Defers secondary route prefetch until initial load + splash settle
+ * - Respects Save-Data and slow connections (2g / slow-2g)
+ * - Uses intent-based hover/focus prefetch + idle document prefetch on fast networks
+ */
+function initSmartRoutePrefetch() {
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (conn && (conn.saveData || conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g')) {
+    return;
+  }
+
+  const prefetched = new Set([window.location.pathname]);
+  const prefetchRoute = (url) => {
+    if (!url || prefetched.has(url)) return;
+    prefetched.add(url);
+    try {
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.as = 'document';
+      link.href = url;
+      document.head.appendChild(link);
+    } catch (e) {
+      // Ignore prefetch errors silently
+    }
+  };
+
+  // Intent-based prefetch on link hover or keyboard focus
+  document.querySelectorAll('a[href^="/"]').forEach((anchor) => {
+    const href = anchor.getAttribute('href');
+    if (!href || href.startsWith('/static') || href.startsWith('/api')) return;
+    const onIntent = () => prefetchRoute(href.split('#')[0]);
+    anchor.addEventListener('pointerenter', onIntent, { once: true, passive: true });
+    anchor.addEventListener('focus', onIntent, { once: true, passive: true });
+  });
+
+  // Idle background prefetch of secondary HTML routes only on fast connections (4g / unknown)
+  const isSlow3G = conn && conn.effectiveType === '3g';
+  if (isSlow3G) return;
+
+  const secondaryRoutes = ['/about', '/process', '/journey', '/contact'];
+  const scheduleIdlePrefetch = () => {
+    const run = () => {
+      secondaryRoutes.forEach((route, idx) => {
+        setTimeout(() => prefetchRoute(route), idx * 350);
+      });
+    };
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(run, { timeout: 3000 });
+    } else {
+      setTimeout(run, 1800);
+    }
+  };
+
+  const startAfterLoad = () => {
+    const splash = document.getElementById('brand-splash-screen');
+    if (splash && splash.style.display !== 'none') {
+      window.addEventListener('khandelia:splashDone', () => setTimeout(scheduleIdlePrefetch, 900), { once: true });
+    } else {
+      setTimeout(scheduleIdlePrefetch, 1200);
+    }
+  };
+
+  if (document.readyState === 'complete') {
+    startAfterLoad();
+  } else {
+    window.addEventListener('load', startAfterLoad, { once: true });
+  }
 }

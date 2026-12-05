@@ -3,6 +3,10 @@
 {% block title %}Khandelia Oils Inc. — From Seed to Oil | Alberta Canola Processing{% endblock %}
 {% block meta_description %}Khandelia Oils Inc. is working toward establishing a Canadian canola and oilseed processing facility in Alberta, focused on mechanical expeller pressing.{% endblock %}
 
+{% block extra_head %}
+  <link rel="preload" as="image" href="/static/images/hero_video_poster.webp?v=20261205l" type="image/webp" fetchpriority="high">
+{% endblock %}
+
 {% block content %}
 <!-- 1. EDITORIAL HERO WITH CINEMATIC BACKGROUND VIDEO -->
 <section class="editorial-hero" aria-label="Hero Introduction">
@@ -14,15 +18,17 @@
       muted
       loop
       playsinline
-      preload="metadata"
-      poster="/static/images/hero_video_poster.webp"
+      webkit-playsinline
+      preload="auto"
+      fetchpriority="high"
+      poster="/static/images/hero_video_poster.webp?v=20261205l"
       aria-hidden="true"
     >
-      <source src="/static/video/hero_video_mobile.mp4" type="video/mp4" media="(max-width: 767px)">
-      <source src="/static/video/hero_video_720p.mp4" type="video/mp4" media="(max-width: 1024px)">
+      <source src="/static/video/hero_video_mobile.mp4?v=20261205n" type="video/mp4" media="(max-width: 767px)">
+      <source src="/static/video/hero_video_720p.mp4?v=20261205l" type="video/mp4" media="(max-width: 1024px)">
+      <source src="/static/video/hero_video_1080p.mp4?v=20261205l" type="video/mp4">
       <source src="/static/video/hero_video_1080p.webm" type="video/webm">
-      <source src="/static/video/hero_video_1080p.mp4" type="video/mp4">
-      <img src="/static/images/hero_video_poster.webp" alt="Vibrant Canadian canola fields and processing in Alberta" class="hero-bg-img" width="1920" height="1080">
+      <img src="/static/images/hero_video_poster.webp?v=20261205l" alt="Vibrant Canadian canola fields and processing in Alberta" class="hero-bg-img" width="1920" height="1080">
     </video>
     <div class="hero-overlay"></div>
   </div>
@@ -154,6 +160,7 @@
              width="1619"
              height="971"
              loading="lazy"
+             fetchpriority="low"
              decoding="async">
       </picture>
       <!-- Explicit Conceptual Rendering Notice Badge -->
