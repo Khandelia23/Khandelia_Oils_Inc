@@ -186,7 +186,10 @@ form[id="contact-form"],
 }
 
 .site-header.navbar-transparent-hero:not(.scrolled) .brand-link {
-  background: #FFFFFF;
+  background-color: #FFFFFF;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23ffffff'/%3E%3C/svg%3E");
+  color-scheme: light only;
+  forced-color-adjust: none;
   padding: 5px 10px;
   border-radius: 9px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
