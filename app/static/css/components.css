@@ -204,6 +204,78 @@
   pointer-events: none !important;
 }
 
+/* Sleek Hero Sound Toggle Pill */
+.hero-sound-toggle {
+  position: absolute;
+  bottom: 28px;
+  right: 92px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  background: rgba(15, 45, 30, 0.78);
+  border: 1px solid rgba(233, 184, 50, 0.45);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-sound-toggle:hover {
+  background: rgba(15, 45, 30, 0.94);
+  border-color: #E9B832;
+  transform: translateY(-1px);
+}
+
+.hero-sound-toggle:focus-visible {
+  outline: 2px solid #E9B832;
+  outline-offset: 3px;
+}
+
+.hero-sound-toggle .sound-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: #E9B832;
+}
+
+.hero-sound-toggle .sound-icon {
+  width: 16px;
+  height: 16px;
+  display: none;
+}
+
+.hero-sound-toggle.is-muted .sound-icon-off,
+.hero-sound-toggle:not(.is-muted) .sound-icon-on {
+  display: block;
+}
+
+@media (max-width: 767.98px) {
+  .hero-sound-toggle {
+    top: 68px;
+    bottom: auto;
+    right: 18px;
+    padding: 6px 12px;
+    font-size: 0.72rem;
+    gap: 6px;
+  }
+  .hero-sound-toggle .sound-icon-wrap,
+  .hero-sound-toggle .sound-icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
 .hero-bg-img {
   width: 100%;
   height: 100%;
@@ -2976,7 +3048,7 @@ html.intro-seen #brand-splash-screen {
   inset: 0;
   width: 100%;
   height: 100%;
-  transform: translateY(clamp(72px, 14vh, 130px));
+  transform: translateY(clamp(32px, 6vh, 64px));
   overflow: visible;
 }
 

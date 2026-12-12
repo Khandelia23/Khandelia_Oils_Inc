@@ -4,7 +4,7 @@
 {% block meta_description %}Khandelia Oils Inc. is working toward establishing a Canadian canola and oilseed processing facility in Alberta, focused on mechanical expeller pressing.{% endblock %}
 
 {% block extra_head %}
-  <link rel="preload" as="image" href="/static/images/hero_video_poster.webp?v=20261205l" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/static/images/hero_video_poster.webp?v=20261212a" type="image/webp" fetchpriority="high">
 {% endblock %}
 
 {% block content %}
@@ -15,23 +15,38 @@
       id="hero-video"
       class="hero-video-bg"
       autoplay
-      muted
       loop
       playsinline
       webkit-playsinline
       preload="auto"
       fetchpriority="high"
-      poster="/static/images/hero_video_poster.webp?v=20261205l"
+      poster="/static/images/hero_video_poster.webp?v=20261212a"
       aria-hidden="true"
     >
-      <source src="/static/video/hero_video_mobile.mp4?v=20261205n" type="video/mp4" media="(max-width: 767px)">
-      <source src="/static/video/hero_video_720p.mp4?v=20261205l" type="video/mp4" media="(max-width: 1024px)">
-      <source src="/static/video/hero_video_1080p.mp4?v=20261205l" type="video/mp4">
-      <source src="/static/video/hero_video_1080p.webm" type="video/webm">
-      <img src="/static/images/hero_video_poster.webp?v=20261205l" alt="Vibrant Canadian canola fields and processing in Alberta" class="hero-bg-img" width="1920" height="1080">
+      <source src="/static/video/hero_video_mobile.mp4?v=20261212a" type="video/mp4" media="(max-width: 767px)">
+      <source src="/static/video/hero_video_720p.mp4?v=20261212a" type="video/mp4" media="(max-width: 1024px)">
+      <source src="/static/video/hero_video_1080p.mp4?v=20261212a" type="video/mp4">
+      <img src="/static/images/hero_video_poster.webp?v=20261212a" alt="Vibrant Canadian canola fields and processing in Alberta" class="hero-bg-img" width="1920" height="1080">
     </video>
     <div class="hero-overlay"></div>
   </div>
+
+  <!-- Sleek Hero Audio Toggle Pill (Auto-unmutes when allowed, or lets visitor enable audio in 1 tap) -->
+  <button type="button" id="hero-sound-toggle" class="hero-sound-toggle is-muted" aria-label="Turn hero video sound on" aria-pressed="false">
+    <span class="sound-icon-wrap" aria-hidden="true">
+      <svg class="sound-icon sound-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <svg class="sound-icon sound-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </span>
+    <span class="sound-label">Tap for Sound</span>
+  </button>
 
   <div class="container container-wide hero-container" style="position: relative; z-index: 3;">
     <div class="hero-content">

@@ -116,13 +116,23 @@ function initHeroVideo() {
   const video = document.getElementById('hero-video');
   if (!video) return;
 
+  const soundBtn = document.getElementById('hero-sound-toggle');
+  const soundLabel = soundBtn ? soundBtn.querySelector('.sound-label') : null;
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  video.muted = true;
-  video.defaultMuted = true;
   video.playsInline = true;
-  video.setAttribute('muted', '');
   video.setAttribute('playsinline', '');
   video.setAttribute('webkit-playsinline', '');
+
+  const syncSoundUI = () => {
+    if (!soundBtn) return;
+    const muted = video.muted;
+    soundBtn.classList.toggle('is-muted', muted);
+    soundBtn.setAttribute('aria-pressed', String(!muted));
+    soundBtn.setAttribute('aria-label', muted ? 'Turn hero video sound on' : 'Mute hero video sound');
+    if (soundLabel) {
+      soundLabel.textContent = muted ? 'Tap for Sound' : 'Sound On';
+    }
+  };
 
   let gestureAttached = false;
   const attachGestureResume = () => {
@@ -133,6 +143,7 @@ function initHeroVideo() {
       video.muted = true;
       video.play().then(() => {
         video.style.opacity = '1';
+        syncSoundUI();
       }).catch(() => {});
     };
     window.addEventListener('touchstart', resumeOnGesture, { once: true, passive: true });
@@ -142,16 +153,46 @@ function initHeroVideo() {
     window.addEventListener('scroll', resumeOnGesture, { once: true, passive: true });
   };
 
+  let triedUnmuted = false;
   const attemptPlay = () => {
     if (motionQuery.matches) {
       video.pause();
       return;
     }
-    video.muted = true;
+    if (!triedUnmuted) {
+      triedUnmuted = true;
+      video.muted = false;
+      const unmutedPromise = video.play();
+      if (unmutedPromise && typeof unmutedPromise.then === 'function') {
+        unmutedPromise.then(() => {
+          video.style.opacity = '1';
+          syncSoundUI();
+        }).catch(() => {
+          // Browser blocked unmuted autoplay: immediately play muted so video runs smoothly, and show Sound toggle
+          video.muted = true;
+          video.defaultMuted = true;
+          syncSoundUI();
+          const mutedPromise = video.play();
+          if (mutedPromise && typeof mutedPromise.then === 'function') {
+            mutedPromise.then(() => {
+              video.style.opacity = '1';
+            }).catch((err) => {
+              if (err && err.name === 'NotAllowedError') {
+                video.style.opacity = '0';
+                attachGestureResume();
+              }
+            });
+          }
+        });
+      }
+      return;
+    }
+
     const playPromise = video.play();
     if (playPromise && typeof playPromise.then === 'function') {
       playPromise.then(() => {
         video.style.opacity = '1';
+        syncSoundUI();
       }).catch((err) => {
         if (err && err.name === 'NotAllowedError') {
           video.style.opacity = '0';
@@ -161,8 +202,20 @@ function initHeroVideo() {
     }
   };
 
+  if (soundBtn) {
+    soundBtn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (video.paused && !motionQuery.matches) {
+        video.play().catch(() => {});
+      }
+      syncSoundUI();
+    });
+    syncSoundUI();
+  }
+
   video.addEventListener('playing', () => {
     video.style.opacity = '1';
+    syncSoundUI();
   });
 
   ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough'].forEach((evt) => {
@@ -179,11 +232,21 @@ function initHeroVideo() {
     }
   }, { passive: true });
 
-  // If splash screen is tapped/skipped on mobile, use that gesture to unlock video immediately
+  // If splash screen is tapped/skipped on mobile, try unmuted play inside that user gesture
   const splash = document.getElementById('brand-splash-screen');
   if (splash) {
-    splash.addEventListener('pointerdown', attemptPlay, { once: true, passive: true });
-    splash.addEventListener('touchstart', attemptPlay, { once: true, passive: true });
+    const unlockFromSplash = () => {
+      if (motionQuery.matches) return;
+      video.muted = false;
+      video.play().then(() => {
+        video.style.opacity = '1';
+        syncSoundUI();
+      }).catch(() => {
+        attemptPlay();
+      });
+    };
+    splash.addEventListener('pointerdown', unlockFromSplash, { once: true, passive: true });
+    splash.addEventListener('touchstart', unlockFromSplash, { once: true, passive: true });
   }
 
   if (motionQuery.matches) {
