@@ -702,6 +702,50 @@
   transform: translateY(-8px);
 }
 
+/* Sequential Scroll-Triggered Extraction Flow Choreography (Slow 1 -> 6) */
+.process-pipeline-wrapper.has-pipeline-seq .process-step-node {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(0.98);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--proc-delay, 0ms),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--proc-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.process-pipeline-wrapper.has-pipeline-seq.is-pipeline-revealed .process-step-node {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.process-pipeline-wrapper.has-pipeline-seq.is-pipeline-revealed .process-step-node:hover {
+  transform: translateY(-8px);
+  transition-delay: 0ms;
+}
+
+.process-pipeline-wrapper.has-pipeline-seq .process-step-arrow,
+.process-pipeline-wrapper.has-pipeline-seq .process-fork-connector {
+  opacity: 0;
+  transform: translate3d(-10px, 0, 0);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--proc-delay, 0ms),
+              transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--proc-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.process-pipeline-wrapper.has-pipeline-seq.is-pipeline-revealed .process-step-arrow,
+.process-pipeline-wrapper.has-pipeline-seq.is-pipeline-revealed .process-fork-connector {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-pipeline-wrapper.has-pipeline-seq .process-step-node,
+  .process-pipeline-wrapper.has-pipeline-seq .process-step-arrow,
+  .process-pipeline-wrapper.has-pipeline-seq .process-fork-connector {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 /* Fork Connector (Branching SVG from Step 4 to Stacked Outputs) */
 .process-fork-connector {
   display: flex;

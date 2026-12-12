@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollProgressThread();
   initSeedToOilReveals();
   initProcessGoldenFlow();
+  initProcessPipelineSequence();
   initJourneyGoldenTrack();
   initHighlightsSequence();
   initFacilityMediaArrival();
@@ -831,6 +832,7 @@ function initSeedToOilReveals() {
   ));
   const images = Array.from(imageSet).filter((img) => {
     if (img.closest(heroSelectors)) return false;
+    if (img.closest('.process-pipeline-wrapper')) return false;
     if (img.classList.contains('brand-logo-img') || img.classList.contains('floating-ig-icon') || img.classList.contains('highlight-icon-img') || img.classList.contains('facility-fullscreen-img')) return false;
     const w = img.getAttribute('width');
     if (w && parseInt(w, 10) < 48) return false;
@@ -845,9 +847,9 @@ function initSeedToOilReveals() {
   });
   observeGroup(images, 'k-img-settle');
 
-  // 5. Staggered card groups across all pages (highlights-grid handled by initHighlightsSequence)
+  // 5. Staggered card groups across all pages (highlights-grid and process pipeline handled by dedicated sequences)
   const cardContainers = document.querySelectorAll(
-    '.pillars-grid, .process-pipeline-linear, .process-stacked-outputs, .products-grid-layout, .glance-grid, .contact-grid, .about-highlights-grid, .values-grid, .timeline-cards-grid, .timeline-milestones-grid, .info-cards-grid, .contact-cards-stack'
+    '.pillars-grid, .products-grid-layout, .glance-grid, .contact-grid, .about-highlights-grid, .values-grid, .timeline-cards-grid, .timeline-milestones-grid, .info-cards-grid, .contact-cards-stack'
   );
   const staggeredCards = [];
   cardContainers.forEach((container) => {
@@ -898,6 +900,65 @@ function initProcessGoldenFlow() {
   }, { rootMargin: '0px 0px -60px 0px', threshold: 0.35 });
 
   flowNodes.forEach((el) => observer.observe(el));
+}
+
+/**
+ * Our Process: Sequential Extraction Flow Reveal
+ * Order: Step 1 -> Arrow 1 -> Step 2 -> Arrow 2 -> Step 3 -> Arrow 3 -> Step 4 -> Fork -> Steps 5 & 6
+ * Triggers once when >= 30% of pipeline enters viewport (lower threshold fallback for tall mobile stacks)
+ */
+function initProcessPipelineSequence() {
+  const wrapper = document.querySelector('.process-pipeline-wrapper');
+  if (!wrapper) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || !('IntersectionObserver' in window)) return;
+
+  const linearNodes = Array.from(wrapper.querySelectorAll('.process-pipeline-linear > .process-step-node'));
+  const linearArrows = Array.from(wrapper.querySelectorAll('.process-pipeline-linear > .process-step-arrow'));
+  const fork = wrapper.querySelector('.process-fork-connector');
+  const step5 = wrapper.querySelector('.process-stacked-outputs .node-oil');
+  const step6 = wrapper.querySelector('.process-stacked-outputs .node-meal');
+
+  // Strict slow 1 -> 6 sequence (700ms between step cards, arrows 250ms after preceding card)
+  if (linearNodes[0]) linearNodes[0].style.setProperty('--proc-delay', '0ms');
+  if (linearArrows[0]) linearArrows[0].style.setProperty('--proc-delay', '250ms');
+  if (linearNodes[1]) linearNodes[1].style.setProperty('--proc-delay', '700ms');
+  if (linearArrows[1]) linearArrows[1].style.setProperty('--proc-delay', '950ms');
+  if (linearNodes[2]) linearNodes[2].style.setProperty('--proc-delay', '1400ms');
+  if (linearArrows[2]) linearArrows[2].style.setProperty('--proc-delay', '1650ms');
+  if (linearNodes[3]) linearNodes[3].style.setProperty('--proc-delay', '2100ms');
+  if (fork) fork.style.setProperty('--proc-delay', '2350ms');
+  if (step5) step5.style.setProperty('--proc-delay', '2800ms');
+  if (step6) step6.style.setProperty('--proc-delay', '3500ms');
+
+  wrapper.classList.add('has-pipeline-seq');
+
+  const reveal = () => {
+    window.requestAnimationFrame(() => {
+      wrapper.classList.add('is-pipeline-revealed');
+    });
+  };
+
+  const isTallMobile = wrapper.offsetHeight > window.innerHeight * 0.9;
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        reveal();
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: isTallMobile ? 0.1 : 0.3
+  });
+
+  observer.observe(wrapper);
+  window.addEventListener('pageshow', () => {
+    const r = wrapper.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.92 && r.bottom > 0) {
+      reveal();
+    }
+  });
 }
 
 /**
